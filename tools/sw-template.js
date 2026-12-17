@@ -26,6 +26,14 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (url.origin !== location.origin) return;
-  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req).catch(() =>
-    req.mode === 'navigate' ? caches.match('index.html') : undefined)));
+  // Halaman, gaya, dan skrip: ambil versi terbaru dulu kalau ada internet; kalau tidak, pakai simpanan.
+  const segar = req.mode === 'navigate' || /\.(html|css|js|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+  if (segar) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then(r => {
+      if (r.ok) { const c = r.clone(); caches.open(CACHE).then(k => k.put(req, c)); }
+      return r;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || caches.match('index.html'))));
+    return;
+  }
+  e.respondWith(caches.match(req, { ignoreSearch: true }).then(hit => hit || fetch(req)));
 });

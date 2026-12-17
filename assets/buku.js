@@ -17,7 +17,7 @@ if (cetak) cetak.addEventListener('click', () => window.print());
 }
 {
 if ('serviceWorker' in navigator) {
-  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {}));
 }
 const btn = document.getElementById('pasang-btn');
 const ok = document.getElementById('pasang-ok');
