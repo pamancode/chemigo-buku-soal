@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""Membuat halaman buku soal dari data/soal.json.
+Pakai (dari folder repo): python3 tools/build.py"""
+import json, html
+
+D = json.load(open('data/soal.json', encoding='utf-8'))
+E = html.escape
+
+BUKU = ("Puspaningsih, A. R., Tjahjadarmawan, E., &amp; Krisdianti, N. R. (2021). "
+        "<i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i>. Jakarta: Pusat Kurikulum dan Perbukuan, "
+        "Badan Penelitian dan Pengembangan dan Perbukuan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. "
+        "Cetakan pertama. ISBN 978-602-244-380-3 (Jilid 1).")
+BUKU_PENDEK = "Buku IPA SMA Kelas X (Kemendikbudristek, 2021), Bab 4"
+
+BAB = [
+ dict(t='lav', no=1, file='bab-1.html', judul='Hukum Kekekalan Massa', tokoh='Lavoisier', hal='88–89',
+  teori=[
+   "Dalam ruang (sistem) tertutup, massa zat sebelum reaksi sama dengan massa zat sesudah reaksi. Reaksi kimia hanya menyusun ulang atom-atom, tidak menciptakan atau memusnahkan massa.",
+   "Lavoisier membuktikannya dengan menimbang wadah tertutup: massa merkuri ditambah massa oksigen sama dengan massa merkuri oksida yang terbentuk. Temuan ini sekaligus mematahkan teori flogiston.",
+   "Kalau wadahnya terbuka, timbangan bisa turun (ada gas yang keluar) atau naik (ada oksigen dari udara yang ikut bereaksi). Massanya tetap kekal; hanya saja ada zat yang keluar atau masuk tanpa ikut ditimbang."],
+  rumus=["massa total pereaksi = massa total hasil reaksi (sistem tertutup)",
+         "massa pereaksi yang bereaksi = massa awal − massa sisa"],
+  rujuk="Bab 4, hal. 84–89: Aktivitas 4.2 pembakaran pita magnesium (hal. 84–85), sejarah teori flogiston (hal. 86–87), Hukum Lavoisier (hal. 88–89), contoh soal Zn + S (hal. 89)."),
+ dict(t='pro', no=2, file='bab-2.html', judul='Hukum Perbandingan Tetap', tokoh='Proust', hal='92–93',
+  teori=[
+   "Satu senyawa selalu tersusun dari unsur-unsur dengan perbandingan massa yang tetap, dari mana pun asalnya dan bagaimanapun cara membuatnya.",
+   "Contoh di buku: air selalu tersusun dari hidrogen dan oksigen dengan perbandingan massa 1 : 8. Jika 2 g hidrogen dicampur dengan 8 g oksigen, yang bereaksi hanya 1 g hidrogen, jadi tersisa 1 g hidrogen.",
+   "Kalau jumlah pereaksi tidak pas dengan perbandingannya, salah satu pereaksi akan habis lebih dulu (pereaksi pembatas) dan pereaksi lainnya bersisa."],
+  rumus=["massa unsur X dalam senyawa = (bagian X ÷ jumlah semua bagian) × massa senyawa",
+         "persen massa X = (bagian X ÷ jumlah semua bagian) × 100%"],
+  rujuk="Bab 4, hal. 90–93: massa atom relatif dan Mr (hal. 90–92), Hukum Proust dengan contoh air 1 : 8 (hal. 92), contoh kalsium oksida (hal. 93)."),
+ dict(t='dal', no=3, file='bab-3.html', judul='Hukum Perbandingan Berganda', tokoh='Dalton', hal='93–95',
+  teori=[
+   "Dua unsur bisa membentuk lebih dari satu senyawa, misalnya karbon dan oksigen membentuk CO dan CO₂.",
+   "Jika massa salah satu unsur dibuat sama di kedua senyawa, massa unsur yang lain berbanding sebagai bilangan bulat dan sederhana.",
+   "Contoh: pada CO dan CO₂, untuk 12 g karbon yang sama, massa oksigennya 16 g dan 32 g, jadi perbandingannya 1 : 2."],
+  rumus=["Langkah 1: samakan massa unsur pertama (bagi atau kalikan)",
+         "Langkah 2: bandingkan massa unsur kedua, lalu sederhanakan jadi bilangan bulat"],
+  rujuk="Bab 4, hal. 93–95: teori atom Dalton dan Hukum Perbandingan Berganda (hal. 93–94), contoh senyawa nitrogen–oksigen (hal. 94), latihan menyimpulkan (hal. 95)."),
+ dict(t='gay', no=4, file='bab-4.html', judul='Hukum Perbandingan Volume dan Konsep Mol', tokoh='Gay-Lussac & Avogadro', hal='82–83, 90–92, 95–96',
+  teori=[
+   "Gay-Lussac: pada suhu dan tekanan yang sama, volume gas-gas yang bereaksi dan gas hasil reaksi berbanding sebagai bilangan bulat dan sederhana. Perbandingan itu sama dengan perbandingan koefisien reaksinya. Contoh: 2 H₂ + O₂ → 2 H₂O, perbandingan volumenya 2 : 1 : 2.",
+   "Avogadro: pada suhu dan tekanan yang sama, gas-gas bervolume sama mengandung jumlah partikel (molekul) yang sama. Koefisien reaksi juga menunjukkan perbandingan jumlah mol.",
+   "Satu mol zat berisi partikel sebanyak bilangan Avogadro. Buku acuan memakai Nₐ = 6,022 × 10²³; soal di sini membulatkannya menjadi 6,02 × 10²³. Massa 1 mol zat (dalam gram) sama dengan Ar atau Mr zat itu."],
+  rumus=["V gas dicari = V gas diketahui × (koefisien dicari ÷ koefisien diketahui)",
+         "jumlah partikel N = n × 6,02 × 10²³",
+         "Mr = jumlah (Ar × banyak atom)",
+         "n = massa ÷ Mr  dan  massa = n × Mr"],
+  rujuk="Bab 4: bilangan Avogadro dan jumlah mol (hal. 82–83), Ar, Mr, dan hubungan mol dengan massa (hal. 90–92), Hukum Gay-Lussac (hal. 95–96)."),
+]
+
+LABEL = {
+ 'lav': [('konsep','Soal konsep','88–89'),('massa campuran','Massa campuran (pelarutan)','88–89'),
+         ('massa produk','Menghitung massa hasil reaksi','88–89'),('pereaksi hilang','Mencari massa pereaksi yang belum diketahui','89'),
+         ('pembakaran','Reaksi pembakaran','84–89'),('gas lepas','Wadah terbuka: gas yang keluar','88–89'),
+         ('massa bertambah','Massa bertambah karena oksigen dari udara','84–85, 88'),('pereaksi sisa','Pereaksi yang tersisa','89')],
+ 'pro': [('konsep','Soal konsep','92–93'),('persen massa','Persen massa unsur','92–93'),
+         ('fraksi massa','Massa unsur di dalam senyawa','92–93'),('massa unsur kedua','Mencari massa unsur pasangannya','92–93'),
+         ('pereaksi berlebih','Pereaksi berlebih dan massa hasil maksimum','92'),('pereaksi sisa','Zat yang tersisa','92')],
+ 'dal': [('konsep','Soal konsep','93–95'),('faktor perbandingan','Membandingkan massa yang sudah sama','94'),
+         ('normalisasi massa','Menyamakan massa unsur lalu membandingkan','94'),('massa unsur kedua','Mencari massa unsur di senyawa kedua','94')],
+ 'gay': [('konsep','Soal konsep','82, 95–96'),('hipotesis avogadro','Hipotesis Avogadro: volume dan jumlah molekul','82'),
+         ('volume gas','Perbandingan volume gas','95–96'),('volume produk','Volume gas hasil reaksi','95–96'),
+         ('gas sisa','Gas yang tersisa','95–96'),('jumlah atom','Jumlah partikel dari jumlah mol','82–83'),
+         ('mr','Massa molekul relatif (Mr)','90–91'),('massa dari mol','Massa dari jumlah mol','91–92'),
+         ('mol dari massa','Jumlah mol dari massa','91–92'),
+         ('STP','Pengayaan: volume gas pada keadaan STP',None)],
+}
+
+def cap(s): return s[:1].upper() + s[1:]
+
+def is_stp(q): return 'STP' in q['q'] or any('22,4' in x for x in q['x'])
+
+HEAD = """<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/buku.css">
+</head>
+<body>
+<a class="skip" href="#isi">Langsung ke isi</a>
+<header class="bar"><div class="wrap">
+ <a class="brand" href="index.html">ChemiGo · Buku Soal</a>
+ <nav>{nav}</nav>
+</div></header>
+"""
+FOOT = """<footer class="foot"><div class="wrap">
+ <p>Soal disusun otomatis oleh program ChemiGo, bukan diambil dari buku atau soal ujian. Teori ditulis ulang dan merujuk ke {buku}. <a href="sumber.html">Sumber dan catatan</a></p>
+</div></footer>
+<script src="assets/buku.js"></script>
+</body>
+</html>
+"""
+
+def nav(active):
+    items = [('index.html', 'Daftar isi')] + [(b['file'], f"Bab {b['no']}") for b in BAB] + [('sumber.html', 'Sumber')]
+    return ''.join(f'<a href="{f}"{" aria-current=page" if f == active else ""}>{n}</a>' for f, n in items)
+
+def page(fname, title, desc, body):
+    open(fname, 'w', encoding='utf-8').write(
+        HEAD.format(title=E(title), desc=E(desc), nav=nav(fname)) + body + FOOT.format(buku=BUKU_PENDEK))
+
+def soal_html(q, n):
+    x = q['x'][1:]
+    wi = x.index('Kenapa pilihan lain salah:') if 'Kenapa pilihan lain salah:' in x else len(x)
+    steps, whys = x[:wi], x[wi + 1:]
+    abcd = 'ABCD'
+    opts = ''.join(f'<li><b>{abcd[i]}.</b> {E(o)}</li>' for i, o in enumerate(q['o']))
+    st = ''.join(f'<li>{E(s)}</li>' for s in steps)
+    wh = ''.join(f'<li>{E(s)}</li>' for s in whys)
+    return f'''<article class="soal" id="{E(q['id'])}">
+ <p class="nomor"><span class="n">{n}.</span> <span class="tag">Tingkat {q['lvl']}</span> <span class="kode">{E(q['id'])}</span></p>
+ <p class="tanya">{E(q['q'])}</p>
+ <ol class="opsi">{opts}</ol>
+ <details class="jawab" open>
+  <summary>Jawaban: <b>{abcd[q['a']]}. {E(q['o'][q['a']])}</b></summary>
+  <p class="ringkas">{E(q['e'])}</p>
+  <p class="sub">Pembahasan</p>
+  <ol class="langkah">{st}</ol>
+  {f'<p class="sub">Kenapa pilihan lain salah</p><ul class="salah">{wh}</ul>' if wh else ''}
+  <p class="petunjuk">Petunjuk untuk siswa: {E(q['h'])}</p>
+ </details>
+</article>'''
+
+ALAT = '''<div class="alat" role="toolbar" aria-label="Pengaturan tampilan">
+ <button type="button" id="tgl" aria-pressed="false">Sembunyikan jawaban</button>
+ <button type="button" id="cetak">Cetak halaman ini</button>
+</div>'''
+
+# ---------- Bab ----------
+for bi, b in enumerate(BAB):
+    qs = D[b['t']]
+    groups = []
+    for key, label, hal in LABEL[b['t']]:
+        if key == 'STP': g = [q for q in qs if is_stp(q)]
+        else: g = [q for q in qs if q['skill'] == key and not is_stp(q)]
+        if g: groups.append((key, label, hal, g))
+    assert sum(len(g[3]) for g in groups) == len(qs), b['t']
+    toc = ''.join(f'<li><a href="#j-{i}">{E(l)}</a> <span>{len(g)} soal</span></li>' for i, (k, l, h, g) in enumerate(groups))
+    teori = ''.join(f'<p>{E(p)}</p>' for p in b['teori'])
+    rumus = ''.join(f'<li>{E(r)}</li>' for r in b['rumus'])
+    n = 0; secs = []
+    for i, (k, l, h, g) in enumerate(groups):
+        ref = (f'<p class="ref">Rujukan buku acuan: Bab 4, hal. {h}.</p>' if h else
+               '<p class="ref pengayaan">Pengayaan. Volume molar gas pada STP (22,4 L/mol) tidak dibahas di buku acuan. Pakai bagian ini kalau sekolah memakai buku lain yang membahasnya, atau sebagai tantangan tambahan.</p>')
+        items = []
+        for q in g:
+            n += 1; items.append(soal_html(q, n))
+        secs.append(f'<section class="jenis" id="j-{i}"><h2>{E(l)}</h2>{ref}{"".join(items)}</section>')
+    prev = f'<a href="{BAB[bi-1]["file"]}">← Bab {BAB[bi-1]["no"]}</a>' if bi else '<a href="index.html">← Daftar isi</a>'
+    nxt = f'<a href="{BAB[bi+1]["file"]}">Bab {BAB[bi+1]["no"]} →</a>' if bi < len(BAB) - 1 else '<a href="sumber.html">Sumber →</a>'
+    body = f'''<main id="isi">
+<section class="judul"><div class="wrap">
+ <p class="babno">Bab {b['no']} · {E(b['tokoh'])}</p>
+ <h1>{E(b['judul'])}</h1>
+ <p class="lead">{len(qs)} soal pilihan ganda lengkap dengan jawaban dan pembahasan langkah demi langkah.</p>
+</div></section>
+<div class="wrap">
+ {ALAT}
+ <section class="teori">
+  <h2>Ringkasan teori</h2>
+  {teori}
+  <div class="rumus"><p class="sub">Yang perlu diingat</p><ul>{rumus}</ul></div>
+  <p class="ref">Rujukan: {BUKU_PENDEK}. {E(cap(b['rujuk'].split(': ',1)[1]))}</p>
+ </section>
+ <section class="isi-bab"><h2>Isi bab ini</h2><ol class="toc">{toc}</ol></section>
+ {''.join(secs)}
+ <p class="pindah">{prev}{nxt}</p>
+</div>
+</main>
+'''
+    page(b['file'], f"Bab {b['no']} {b['judul']} · ChemiGo Buku Soal",
+         f"{len(qs)} soal {b['judul']} ({b['tokoh']}) untuk SMA kelas X, lengkap dengan jawaban dan pembahasan.", body)
+
+# ---------- Daftar isi ----------
+total = sum(len(v) for v in D.values())
+cards = ''.join(f'''<li><a href="{b['file']}"><span class="bn">Bab {b['no']}</span><b>{E(b['judul'])}</b><span class="tk">{E(b['tokoh'])} · {len(D[b['t']])} soal · buku hal. {b['hal']}</span></a></li>''' for b in BAB)
+body = f'''<main id="isi">
+<section class="sampul"><div class="wrap">
+ <p class="babno">Hukum dasar kimia · SMA kelas X</p>
+ <h1>Buku Soal ChemiGo</h1>
+ <p class="lead">{total} soal pilihan ganda tentang empat hukum dasar kimia, masing-masing dengan kunci jawaban, pembahasan langkah demi langkah, dan alasan kenapa pilihan lain salah. Dibuat untuk dibaca, dicatat, dan dipakai mengajar: tanpa timer dan tanpa game.</p>
+</div></section>
+<div class="wrap">
+ <section><h2>Daftar isi</h2><ol class="bab">{cards}<li><a href="sumber.html"><span class="bn">Lampiran</span><b>Sumber dan catatan</b><span class="tk">Buku acuan, cara soal dibuat, catatan untuk guru</span></a></li></ol></section>
+ <section class="cara"><h2>Cara memakai</h2>
+  <ul>
+   <li><b>Belajar sendiri:</b> tekan <i>Sembunyikan jawaban</i>, kerjakan soalnya, lalu buka jawaban satu per satu dengan menekan tulisan “Jawaban”.</li>
+   <li><b>Mengajar:</b> tiap bab dibuka dengan ringkasan teori dan rujukan halaman buku. Soal dikelompokkan menurut jenisnya dan diurutkan, jadi mudah dipilih untuk contoh di kelas.</li>
+   <li><b>Mencetak:</b> tekan <i>Cetak halaman ini</i>. Kalau jawaban sedang disembunyikan, yang tercetak hanya lembar soal; kalau ditampilkan, ikut tercetak kunci dan pembahasannya.</li>
+   <li><b>Kode soal</b> (misalnya M-LAV-003) sama dengan kode di aplikasi ChemiGo, jadi kalau menemukan soal yang salah cukup sebutkan kodenya.</li>
+  </ul>
+ </section>
+ <section class="cara"><h2>Dari mana soal-soal ini?</h2>
+  <p>Soal <b>tidak diambil</b> dari buku pelajaran atau soal ujian. Semua soal disusun otomatis oleh program ChemiGo dari pola soal untuk tiap hukum, dan semua angkanya dihitung oleh program sehingga kunci jawabannya selalu cocok dengan soal.</p>
+  <p>Ringkasan teori ditulis ulang dengan kata-kata sendiri dan merujuk ke halaman buku acuan: {BUKU}</p>
+ </section>
+</div>
+</main>
+'''
+page('index.html', 'Buku Soal ChemiGo', f'{total} soal hukum dasar kimia SMA kelas X dengan jawaban dan pembahasan lengkap, merujuk ke buku IPA kelas X Kemendikbudristek.', body)
+
+# ---------- Sumber ----------
+rows = ''.join(f'<tr><td>Bab {b["no"]} {E(b["judul"])}</td><td>{E(cap(b["rujuk"].split(": ",1)[1]))}</td></tr>' for b in BAB)
+body = f'''<main id="isi">
+<section class="judul"><div class="wrap"><p class="babno">Lampiran</p><h1>Sumber dan catatan</h1></div></section>
+<div class="wrap">
+ <section><h2>Buku acuan</h2><p class="pustaka">{BUKU}</p>
+  <p>Buku ini adalah buku teks utama Kurikulum Merdeka untuk SMA kelas X. Materi hukum dasar kimia ada di <b>Bab 4 “Hukum Dasar Kimia di Sekitar Kita”, halaman 75–104</b>. Nomor halaman yang disebut di buku soal ini adalah nomor yang tercetak di halaman buku cetakan pertama 2021. Edisi revisi bisa saja punya nomor halaman yang berbeda.</p>
+  <p>Hak cipta buku ada pada Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Karena itu isi buku tidak disalin ke sini. Teorinya ditulis ulang dan hanya ditunjukkan halamannya.</p>
+ </section>
+ <section><h2>Rujukan per bab</h2><div class="scroll"><table><thead><tr><th>Bab di buku soal</th><th>Bagian buku acuan</th></tr></thead><tbody>{rows}</tbody></table></div></section>
+ <section><h2>Cara soal dibuat</h2>
+  <ul>
+   <li>Semua soal disusun oleh program ChemiGo dari pola soal untuk tiap hukum. Angka dan cerita pembukanya diacak, jadi tidak ada dua soal yang sama.</li>
+   <li>Kunci jawaban dan pembahasan dihitung oleh program, jadi selalu cocok dengan angka di soal. Pilihan yang salah sengaja dibuat dari kesalahan hitung yang sering terjadi, dan tiap pilihan salah diberi alasannya.</li>
+   <li>Soal tidak diambil dari buku pelajaran, Ujian Nasional, atau sumber lain. Semua tokoh di dalam soal adalah tokoh rekaan.</li>
+   <li>Soal yang sama dipakai di menu Materi pada aplikasi ChemiGo, dengan kode soal yang sama.</li>
+  </ul>
+ </section>
+ <section><h2>Catatan untuk guru</h2>
+  <ul>
+   <li><b>Konsep mol:</b> buku acuan memakai bilangan Avogadro 6,022 × 10²³. Soal di sini memakai 6,02 × 10²³, jadi angka di beberapa jawaban bisa sedikit berbeda dari hitungan dengan tiga desimal.</li>
+   <li><b>Volume gas pada STP (22,4 L/mol)</b> tidak dibahas di buku acuan. Soal-soalnya dikumpulkan di bagian “Pengayaan” pada akhir Bab 4.</li>
+   <li><b>Contoh hukum Dalton di buku acuan (hal. 94):</b> perbandingan massa nitrogen senyawa 1 terhadap senyawa 2 ditulis 2,62 : 0,655 = 1 : 4. Hasil pembagiannya 4 : 1.</li>
+   <li><b>Proyek lahan rawa di buku acuan (hal. 99):</b> tertulis “100 ha = 100 m × 100 m = 10.000 m²”. 10.000 m² sama dengan 1 ha.</li>
+  </ul>
+ </section>
+ <section><h2>Lapor soal yang salah</h2><p>Kalau menemukan soal, kunci, atau pembahasan yang keliru, sebutkan kode soalnya (misalnya M-LAV-003) di bagian Issues repositori ini.</p></section>
+</div>
+</main>
+'''
+page('sumber.html', 'Sumber dan catatan · ChemiGo Buku Soal', 'Buku acuan, cara soal dibuat, dan catatan untuk guru.', body)
+print('ok', total)
