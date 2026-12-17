@@ -140,13 +140,28 @@ FOOT = """<footer class="foot"><div class="wrap">
 </html>
 """
 
+IKON = {  # ikon garis 24x24 untuk menu bawah
+ 'index.html': '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+ 'bab-1.html': '<path d="M12 4v16M5 20h14M4 7h16"/><path d="M4 7l-2.5 6a3 3 0 0 0 5 0zM20 7l-2.5 6a3 3 0 0 0 5 0z"/>',
+ 'bab-2.html': '<circle cx="12" cy="10" r="4"/><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M9.5 12.5l-2 2.5M14.5 12.5l2 2.5"/>',
+ 'bab-3.html': '<circle cx="5" cy="12" r="2.6"/><circle cx="11" cy="12" r="2.6"/><circle cx="17" cy="8" r="2.6"/><circle cx="17" cy="16" r="2.6"/><path d="M7.6 12h.8M13.3 10.8l1.6-1.4M13.3 13.2l1.6 1.4"/>',
+ 'bab-4.html': '<ellipse cx="9" cy="9" rx="4.5" ry="5.5"/><ellipse cx="17" cy="11" rx="3.5" ry="4.3"/><path d="M9 14.5c-.5 2 1 3.5 0 6.5M17 15.3c-.4 1.6.8 2.8 0 5"/>',
+ 'sumber.html': '<path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8 12h8M8 16h8"/>',
+}
+
+def nav_bawah(active):
+    items = [('index.html', 'Beranda')] + [(b['file'], f"Bab {b['no']}") for b in BAB] + [('sumber.html', 'Sumber')]
+    return '<nav class="bawah" aria-label="Menu utama">' + ''.join(
+        f'<a href="{f}"{" aria-current=page" if f == active else ""}><svg viewBox="0 0 24 24" aria-hidden="true">{IKON[f]}</svg><span>{n}</span></a>'
+        for f, n in items) + '</nav>'
+
 def nav(active):
     items = [('index.html', 'Daftar isi')] + [(b['file'], f"Bab {b['no']}") for b in BAB] + [('sumber.html', 'Sumber')]
     return ''.join(f'<a href="{f}"{" aria-current=page" if f == active else ""}>{n}</a>' for f, n in items)
 
 def page(fname, title, desc, body):
     open(fname, 'w', encoding='utf-8').write(
-        HEAD.format(title=E(title), desc=E(desc), nav=nav(fname)) + body + FOOT.format(buku=BUKU_PENDEK))
+        HEAD.format(title=E(title), desc=E(desc), nav=nav(fname)) + body + nav_bawah(fname) + FOOT.format(buku=BUKU_PENDEK))
 
 def soal_html(q, n, t, key):
     x = q['x'][1:]
