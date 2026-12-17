@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Membuat halaman buku soal dari data/soal.json.
 Pakai (dari folder repo): python3 tools/build.py"""
-import json, html
+import json, html, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ilustrasi as IL
 
 D = json.load(open('data/soal.json', encoding='utf-8'))
 E = html.escape
@@ -153,14 +155,18 @@ for bi, b in enumerate(BAB):
         items = []
         for q in g:
             n += 1; items.append(soal_html(q, n))
-        secs.append(f'<section class="jenis" id="j-{i}"><h2>{E(l)}</h2>{ref}{"".join(items)}</section>')
+        secs.append(f'{IL.hiasan() if i else ""}<section class="jenis" id="j-{i}"><h2>{E(l)}</h2>{ref}{"".join(items)}</section>')
     prev = f'<a href="{BAB[bi-1]["file"]}">← Bab {BAB[bi-1]["no"]}</a>' if bi else '<a href="index.html">← Daftar isi</a>'
     nxt = f'<a href="{BAB[bi+1]["file"]}">Bab {BAB[bi+1]["no"]} →</a>' if bi < len(BAB) - 1 else '<a href="sumber.html">Sumber →</a>'
     body = f'''<main id="isi">
-<section class="judul"><div class="wrap">
- <p class="babno">Bab {b['no']} · {E(b['tokoh'])}</p>
- <h1>{E(b['judul'])}</h1>
- <p class="lead">{len(qs)} soal pilihan ganda lengkap dengan jawaban dan pembahasan langkah demi langkah.</p>
+<section class="pembuka"><div class="wrap">
+ <div class="teks">
+  <p class="angka" aria-hidden="true">{b['no']}</p>
+  <p class="babno">Bab {b['no']} · {E(b['tokoh'])}</p>
+  <h1>{E(b['judul'])}</h1>
+  <p class="lead">{len(qs)} soal pilihan ganda lengkap dengan jawaban dan pembahasan langkah demi langkah.</p>
+ </div>
+ <figure class="gambar">{IL.GAMBAR[b['t']]()}</figure>
 </div></section>
 <div class="wrap">
  {ALAT}
@@ -181,15 +187,16 @@ for bi, b in enumerate(BAB):
 
 # ---------- Daftar isi ----------
 total = sum(len(v) for v in D.values())
-cards = ''.join(f'''<li><a href="{b['file']}"><span class="bn">Bab {b['no']}</span><b>{E(b['judul'])}</b><span class="tk">{E(b['tokoh'])} · {len(D[b['t']])} soal · buku hal. {b['hal']}</span></a></li>''' for b in BAB)
+cards = ''.join(f'''<li><a href="{b['file']}"><span class="mini" aria-hidden="true">{IL.GAMBAR[b['t']]('m' + b['t'])}</span><span class="bn">Bab {b['no']}</span><b>{E(b['judul'])}</b><span class="tk">{E(b['tokoh'])} · {len(D[b['t']])} soal · buku hal. {b['hal']}</span></a></li>''' for b in BAB)
 body = f'''<main id="isi">
 <section class="sampul"><div class="wrap">
  <p class="babno">Hukum dasar kimia · SMA kelas X</p>
  <h1>Buku Soal ChemiGo</h1>
  <p class="lead">{total} soal pilihan ganda tentang empat hukum dasar kimia, masing-masing dengan kunci jawaban, pembahasan langkah demi langkah, dan alasan kenapa pilihan lain salah. Dibuat untuk dibaca, dicatat, dan dipakai mengajar: tanpa timer dan tanpa game.</p>
+ <figure class="plat">{IL.sampul()}</figure>
 </div></section>
 <div class="wrap">
- <section><h2>Daftar isi</h2><ol class="bab">{cards}<li><a href="sumber.html"><span class="bn">Lampiran</span><b>Sumber dan catatan</b><span class="tk">Buku acuan, cara soal dibuat, catatan untuk guru</span></a></li></ol></section>
+ <section><h2>Daftar isi</h2><ol class="bab">{cards}<li><a href="sumber.html"><span class="mini kosong" aria-hidden="true"></span><span class="bn">Lampiran</span><b>Sumber dan catatan</b><span class="tk">Buku acuan, cara soal dibuat, catatan untuk guru</span></a></li></ol></section>
  <section class="cara"><h2>Cara memakai</h2>
   <ul>
    <li><b>Belajar sendiri:</b> tekan <i>Sembunyikan jawaban</i>, kerjakan soalnya, lalu buka jawaban satu per satu dengan menekan tulisan “Jawaban”.</li>

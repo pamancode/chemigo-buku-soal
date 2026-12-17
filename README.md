@@ -48,6 +48,7 @@ python3 tools/build.py
 | `sumber.html` | Buku acuan, cara soal dibuat, catatan untuk guru |
 | `data/soal.json` | 600 soal (diambil dari ChemiGo) |
 | `tools/build.py` | Pembuat halaman website |
+| `tools/ilustrasi.py` | Gambar sampul dan pembuka bab (digambar dengan kode) |
 | `tools/ambil_soal.py` | Pengambil soal dari ChemiGo |
 | `assets/` | Tampilan dan tombol |
 
