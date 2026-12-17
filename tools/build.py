@@ -6,6 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ilustrasi as IL
 
 D = json.load(open('data/soal.json', encoding='utf-8'))
+SB = json.load(open('data/soal_buku.json', encoding='utf-8'))
+OS_SITASI = ("Flowers, P., Theopold, K., Langley, R., &amp; Robinson, W. R. (2019). <i>Chemistry 2e</i>. Houston, Texas: OpenStax. "
+             "Access for free at https://openstax.org/books/chemistry-2e/pages/1-introduction")
 E = html.escape
 
 BUKU = ("Puspaningsih, A. R., Tjahjadarmawan, E., &amp; Krisdianti, N. R. (2021). "
@@ -186,6 +189,39 @@ def soal_html(q, n, t, key):
  </details>
 </article>'''
 
+def gambar_os21():
+    def bola(x, y, r, c):
+        return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" stroke="#1d2526" stroke-opacity=".25" stroke-width="1.5"/>'
+    G, B = '#3fae5a', '#3d7fd6'
+    s = bola(40, 50, 22, G) + '<text x="80" y="57" font-size="22" text-anchor="middle">+</text>' + bola(108, 50, 14, B) + bola(134, 50, 14, B)
+    s += '<path d="M170 50h40m-10-8 10 8-10 8" stroke="#1d2526" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    s += bola(250, 50, 22, G) + bola(282, 50, 14, B) + '<text x="320" y="57" font-size="22" text-anchor="middle">+</text>' + bola(358, 50, 22, G) + bola(390, 50, 14, B)
+    return f'<figure class="gbr-soal"><svg viewBox="0 0 420 100" role="img" aria-label="Satu bola hijau ditambah dua bola biru yang bergandeng menjadi dua pasang bola hijau-biru">{s}</svg><figcaption>Gambar digambar ulang dari soal aslinya.</figcaption></figure>'
+
+def soal_buku_html(q, n):
+    tabel = ''
+    if q.get('tabel'):
+        t = q['tabel']
+        tabel = '<div class="scroll"><table class="stack"><thead><tr>' + ''.join(f'<th>{E(c)}</th>' for c in t[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{E(c)}</td>' for c in r) + '</tr>' for r in t[1:]) + '</tbody></table></div>'
+    gbr = gambar_os21() if q.get('gambar') == 'os21' else ''
+    kunci = ('<span class="resmi">Jawaban: kunci resmi buku</span>' if q['kunci_resmi']
+             else '<span class="susun">Jawaban: buku tidak memberi kunci untuk nomor ini, jawaban dihitung ChemiGo</span>')
+    bah = ''.join(f'<li>{E(x)}</li>' for x in q['bahas'])
+    bab_os = q['bagian'].split(' ', 1)
+    return f'''<article class="soal buku" id="{E(q['id'])}">
+ <p class="nomor"><span class="n">{n}.</span> <span class="tag tag-buku">Soal buku teks</span> <span class="kode">{E(q['id'])}</span></p>
+ <p class="tanya">{E(q['q'])}</p>
+ {gbr}{tabel}
+ <details class="asli"><summary>Teks asli (bahasa Inggris)</summary><p>{E(q['asli'])}</p></details>
+ <p class="sumber sumber-buku"><b>Sumber soal.</b> {OS_SITASI}. Bab {bab_os[0].split('.')[0]} Exercises, subbab {E(q['bagian'])}, soal nomor {q['no']}. <a href="{q['url']}">Buka halaman soal</a>. Diterjemahkan ke bahasa Indonesia; lisensi CC BY-NC-SA 4.0.</p>
+ <details class="jawab" open>
+  <summary>Jawaban: <b>{E(q['jawab'])}</b></summary>
+  <p class="ket-kunci">{kunci}</p>
+  <p class="sub">Pembahasan (disusun ChemiGo)</p>
+  <ol class="langkah">{bah}</ol>
+ </details>
+</article>'''
+
 ALAT = '''<div class="alat" role="toolbar" aria-label="Pengaturan tampilan">
  <button type="button" id="tgl" aria-pressed="false">Sembunyikan jawaban</button>
  <button type="button" id="cetak">Cetak halaman ini</button>
@@ -200,10 +236,18 @@ for bi, b in enumerate(BAB):
         else: g = [q for q in qs if q['skill'] == key and not is_stp(q)]
         if g: groups.append((key, label, hal, g))
     assert sum(len(g[3]) for g in groups) == len(qs), b['t']
-    toc = ''.join(f'<li><a href="#j-{i}">{E(l)}</a> <span>{len(g)} soal</span></li>' for i, (k, l, h, g) in enumerate(groups))
+    nb = sum(1 for q in SB if q['bab'] == b['t'])
+    toc = (f'<li><a href="#buku"><b>Soal dari buku teks</b></a> <span>{nb} soal</span></li>' if nb else '') + ''.join(f'<li><a href="#j-{i}">{E(l)}</a> <span>{len(g)} soal</span></li>' for i, (k, l, h, g) in enumerate(groups))
     teori = ''.join(f'<p>{E(p)}</p>' for p in b['teori'])
     rumus = ''.join(f'<li>{E(r)}</li>' for r in b['rumus'])
+    bk = [q for q in SB if q['bab'] == b['t']]
     n = 0; secs = []
+    if bk:
+        items = []
+        for q in bk:
+            n += 1; items.append(soal_buku_html(q, n))
+        secs.append(f'<section class="jenis dari-buku" id="buku"><p class="babno">Bagian A</p><h2>Soal dari buku teks</h2><p class="ref">Soal-soal ini diambil dari buku <i>Chemistry 2e</i> (OpenStax), diterjemahkan ke bahasa Indonesia. Tiap soal menyebut nomor dan halaman aslinya, dan teks aslinya bisa dibuka.</p>{"".join(items)}</section>')
+        secs.append('<div class="bagian-b"><p class="babno">Bagian B</p><h2>Latihan tambahan</h2><p class="ref">Soal di bagian ini disusun oleh program ChemiGo. Materinya merujuk ke buku IPA SMA Kelas X (Kemendikbudristek, 2021); subbab dan halamannya tertulis di tiap soal. Semua hitungan dan kunci jawabannya diperiksa otomatis oleh program.</p></div>')
     for i, (k, l, h, g) in enumerate(groups):
         ref = (f'<p class="ref">Rujukan buku acuan: Bab 4, hal. {h}.</p>' if h else
                '<p class="ref pengayaan">Pengayaan. Volume molar gas pada STP (22,4 L/mol) tidak dibahas di buku IPA SMA Kelas X. Rujukan materi bagian ini: OpenStax <i>Chemistry 2e</i>, subbab 9.2. Pakai sebagai tantangan tambahan, atau kalau sekolah memakai buku lain yang membahasnya.</p>')
@@ -219,7 +263,7 @@ for bi, b in enumerate(BAB):
   <p class="angka" aria-hidden="true">{b['no']}</p>
   <p class="babno">Bab {b['no']} · {E(b['tokoh'])}</p>
   <h1>{E(b['judul'])}</h1>
-  <p class="lead">{len(qs)} soal pilihan ganda lengkap dengan jawaban dan pembahasan langkah demi langkah.</p>
+  <p class="lead">{sum(1 for q in SB if q['bab'] == b['t'])} soal dari buku teks dan {len(qs)} latihan tambahan, lengkap dengan jawaban, pembahasan, dan sumber tiap soal.</p>
  </div>
  <figure class="gambar">{IL.GAMBAR[b['t']]()}</figure>
 </div></section>
@@ -272,7 +316,8 @@ body = f'''<main id="isi">
  <section class="cara"><h2>Dari mana soal-soal ini?</h2>
   <p>Soal <b>tidak diambil</b> dari buku pelajaran atau soal ujian. Semua soal disusun otomatis oleh program ChemiGo dari pola soal untuk tiap hukum, dan semua angkanya dihitung oleh program sehingga kunci jawabannya selalu cocok dengan soal.</p>
   <p>Ringkasan teori ditulis ulang dengan kata-kata sendiri dan merujuk ke halaman buku acuan: {BUKU}</p>
-  <p><b>Setiap soal punya baris “Sumber”</b> yang menyebut kode soal dan subbab serta halaman buku acuan tempat materinya dibahas. Soal pengayaan volume gas pada STP merujuk ke buku terbuka OpenStax <i>Chemistry 2e</i>, subbab 9.2, karena materi itu tidak ada di buku acuan.</p>
+  <p><b>Bagian A tiap bab: soal dari buku teks.</b> {len(SB)} soal diambil dari buku terbuka <i>Chemistry 2e</i> (OpenStax), diterjemahkan ke bahasa Indonesia, lengkap dengan nomor soal, tautan ke halaman aslinya, dan teks asli bahasa Inggrisnya.</p>
+  <p><b>Bagian B: latihan tambahan.</b> <b>Setiap soal punya baris “Sumber”</b> yang menyebut kode soal dan subbab serta halaman buku acuan tempat materinya dibahas. Soal pengayaan volume gas pada STP merujuk ke buku terbuka OpenStax <i>Chemistry 2e</i>, subbab 9.2, karena materi itu tidak ada di buku acuan.</p>
  </section>
 </div>
 </main>
@@ -287,6 +332,16 @@ body = f'''<main id="isi">
  <section><h2>Buku acuan</h2><p class="pustaka">{BUKU}</p><p class="pustaka">Khusus soal pengayaan volume gas pada STP: {OPENSTAX}</p>
   <p>Buku ini adalah buku teks utama Kurikulum Merdeka untuk SMA kelas X. Materi hukum dasar kimia ada di <b>Bab 4 “Hukum Dasar Kimia di Sekitar Kita”, halaman 75–104</b>. Nomor halaman yang disebut di buku soal ini adalah nomor yang tercetak di halaman buku cetakan pertama 2021. Edisi revisi bisa saja punya nomor halaman yang berbeda.</p>
   <p>Hak cipta buku ada pada Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Karena itu isi buku tidak disalin ke sini. Teorinya ditulis ulang dan hanya ditunjukkan halamannya.</p>
+ </section>
+ <section><h2>Sumber soal buku teks</h2>
+  <p class="pustaka">{OS_SITASI}.</p>
+  <ul>
+   <li>Soal diambil dari bagian <i>Exercises</i> Bab 2 (subbab 2.1, soal nomor 1–4) dan Bab 9 (subbab 9.3, soal nomor 55, 60, 71, 72, 74, 76, 77).</li>
+   <li>Buku ini memakai lisensi <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>: boleh disalin dan diterjemahkan asal sumbernya disebut, tidak dijual, dan hasilnya dibagikan dengan lisensi yang sama. Karena itu soal-soal ini diterjemahkan, sumbernya ditulis di tiap soal, dan bagian ini berlisensi CC BY-NC-SA 4.0.</li>
+   <li>Kunci jawaban resmi buku hanya ada untuk soal bernomor ganjil (1, 3, 55, 71, 77). Untuk nomor lainnya, jawaban dihitung ChemiGo dan ditandai di tiap soal. Semua pembahasan disusun ChemiGo.</li>
+   <li>Gambar pada soal nomor 1 digambar ulang dari gambar aslinya.</li>
+   <li>OpenStax tidak terlibat dalam pembuatan buku soal ini. Nama OpenStax tidak termasuk dalam lisensi CC.</li>
+  </ul>
  </section>
  <section><h2>Rujukan per bab</h2><div class="scroll"><table><thead><tr><th>Bab di buku soal</th><th>Bagian buku acuan</th></tr></thead><tbody>{rows}</tbody></table></div></section>
  <section><h2>Cara soal dibuat</h2>

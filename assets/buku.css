@@ -117,3 +117,19 @@ body.tanpa-jawab .jawab{display:none}
  .foot{padding-bottom:8px}
 }
 @media print{.bawah{display:none!important}body{padding-bottom:0}}
+.dari-buku{border:2px solid var(--teal);border-radius:12px;padding:4px clamp(14px,3vw,24px) 8px;margin-top:28px}
+.dari-buku h2{margin-top:2px}
+.dari-buku .babno,.bagian-b .babno{margin:14px 0 2px}
+.bagian-b{margin-top:44px;padding-top:6px;border-top:3px double var(--teal)}
+.bagian-b h2{margin-top:2px}
+.tag-buku{background:var(--teal);color:#fff;border-color:var(--teal)}
+.sumber-buku{border-left-color:var(--teal);background:var(--muda);color:var(--ink)}
+.asli{font:15px/1.55 'Source Sans 3',sans-serif;color:var(--mut);margin:0 0 10px}
+.asli summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:32px}
+.asli p{margin:4px 0 0;font-style:italic}
+.ket-kunci{margin:6px 0 0;font:600 14.5px 'Source Sans 3',sans-serif}
+.resmi{color:var(--teal)}.susun{color:var(--kuning-ink)}
+.gbr-soal{margin:4px 0 12px}.gbr-soal svg{width:100%;max-width:420px;height:auto;display:block}
+.gbr-soal figcaption{font-size:14px;color:var(--mut);font-style:italic}
+.soal.buku table{margin:4px 0 12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
