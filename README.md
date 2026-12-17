@@ -17,7 +17,7 @@ Tiap bab dibuka dengan ringkasan teori dan rujukan halaman buku, lalu soal dikel
 
 ## Sumber
 
-- **Soal dari buku teks (Bagian A tiap bab):** 11 soal dari Flowers, P., dkk. (2019). *Chemistry 2e*. OpenStax (Bab 2 no. 1–4; Bab 9 no. 55, 60, 71, 72, 74, 76, 77), diterjemahkan ke bahasa Indonesia. Tiap soal menyebut nomor aslinya dan menautkan ke halaman bukunya.
+- **Soal dari buku teks (Bagian A tiap bab):** 42 soal dari buku berlisensi terbuka, diterjemahkan ke bahasa Indonesia: Flowers, P., dkk. (2019). *Chemistry 2e*. OpenStax (24 soal); Saylor Academy (2012). *Introductory Chemistry* (15 soal); LibreTexts *Chemistry for Changing Times* (1 soal); lembar kerja LibreTexts oleh Mark Draganjac (2 soal). Tiap soal menyebut buku, subbab, dan nomor aslinya, dan menautkan ke halaman bukunya.
 
 - **Buku acuan:** Puspaningsih, A. R., Tjahjadarmawan, E., & Krisdianti, N. R. (2021). *Ilmu Pengetahuan Alam untuk SMA Kelas X*. Jakarta: Pusat Kurikulum dan Perbukuan, Kemendikbudristek. Cetakan pertama. ISBN 978-602-244-380-3. Bab 4 “Hukum Dasar Kimia di Sekitar Kita”, hal. 75–104.
 - **Soal tidak diambil dari buku atau Ujian Nasional.** Semua soal disusun otomatis oleh program ChemiGo, dan semua angkanya dihitung oleh program sehingga kunci jawabannya selalu cocok.
@@ -52,7 +52,7 @@ python3 tools/build.py
 | `bab-1.html` – `bab-4.html` | Soal per bab |
 | `sumber.html` | Buku acuan, cara soal dibuat, catatan untuk guru |
 | `data/soal.json` | 600 latihan tambahan (diambil dari ChemiGo) |
-| `data/soal_buku.json` | 11 soal dari buku teks OpenStax (CC BY-NC-SA 4.0) |
+| `data/soal_buku.json` | 42 soal dari buku teks terbuka (CC BY-NC-SA) |
 | `tools/build.py` | Pembuat halaman website |
 | `tools/ilustrasi.py` | Gambar sampul dan pembuka bab (digambar dengan kode) |
 | `tools/ikon.py` | Pembuat ikon aplikasi dari logo ChemiGo |
@@ -64,4 +64,4 @@ python3 tools/build.py
 ## Lisensi
 
 - Kode dan latihan tambahan: MIT. Lihat [LICENSE](LICENSE).
-- Soal dari buku teks (`data/soal_buku.json` dan Bagian A di website) adalah terjemahan soal OpenStax *Chemistry 2e*, berlisensi [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access for free at https://openstax.org/books/chemistry-2e/pages/1-introduction
+- Soal dari buku teks (`data/soal_buku.json` dan Bagian A di website) adalah terjemahan soal dari OpenStax *Chemistry 2e* (CC BY-NC-SA 4.0; access for free at https://openstax.org/books/chemistry-2e/pages/1-introduction), Saylor Academy *Introductory Chemistry* (CC BY-NC-SA 3.0), dan LibreTexts (CC BY-NC-SA 4.0). Bagian ini berlisensi [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

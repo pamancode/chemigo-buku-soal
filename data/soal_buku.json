@@ -1,91 +1,767 @@
 [
  {
-  "id": "OS-2-1", "bab": "lav", "no": 1, "bagian": "2.1 Early Ideas in Atomic Theory", "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises", "gambar": "os21",
+  "id": "OS-2-1",
+  "bab": "lav",
+  "no": 1,
+  "bagian": "2.1 Early Ideas in Atomic Theory",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
+  "gambar": "os21",
   "q": "Pada gambar berikut, bola hijau mewakili atom suatu unsur, dan bola biru mewakili atom unsur lain. Bola dari unsur berbeda yang saling bersentuhan merupakan satu satuan senyawa. Perubahan kimia yang digambarkan dengan bola-bola ini mungkin melanggar salah satu gagasan teori atom Dalton. Gagasan yang mana?",
   "asli": "In the following drawing, the green spheres represent atoms of a certain element. The blue spheres represent atoms of another element. If the spheres of different elements touch, they are part of a single unit of a compound. The following chemical change represented by these spheres may violate one of the ideas of Dalton’s atomic theory. Which one?",
   "kunci_resmi": true,
   "jawab": "Gagasan bahwa atom tidak diciptakan dalam perubahan kimia, tetapi hanya disusun ulang.",
-  "bahas": ["Sebelum reaksi ada 1 bola hijau dan 2 bola biru.", "Sesudah reaksi ada 2 bola hijau dan 2 bola biru.", "Muncul satu bola hijau tambahan, padahal menurut Dalton atom tidak diciptakan dan tidak dimusnahkan dalam reaksi kimia, hanya disusun ulang.", "Gagasan ini juga dasar Hukum Kekekalan Massa (Lavoisier): jika atom tidak bertambah atau berkurang, massa total juga tetap."]
+  "bahas": [
+   "Sebelum reaksi ada 1 bola hijau dan 2 bola biru.",
+   "Sesudah reaksi ada 2 bola hijau dan 2 bola biru.",
+   "Muncul satu bola hijau tambahan, padahal menurut Dalton atom tidak diciptakan dan tidak dimusnahkan dalam reaksi kimia, hanya disusun ulang.",
+   "Gagasan ini juga dasar Hukum Kekekalan Massa (Lavoisier): jika atom tidak bertambah atau berkurang, massa total juga tetap."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-2-2", "bab": "lav", "no": 2, "bagian": "2.1 Early Ideas in Atomic Theory", "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
+  "id": "OS-2-2",
+  "bab": "lav",
+  "no": 2,
+  "bagian": "2.1 Early Ideas in Atomic Theory",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
   "q": "Postulat teori Dalton yang mana yang sesuai dengan pengamatan berikut tentang massa pereaksi dan hasil reaksi? Ketika 100 gram padatan kalsium karbonat dipanaskan, dihasilkan 44 gram karbon dioksida dan 56 gram kalsium oksida.",
   "asli": "Which postulate of Dalton’s theory is consistent with the following observation concerning the weights of reactants and products? When 100 grams of solid calcium carbonate is heated, 44 grams of carbon dioxide and 56 grams of calcium oxide are produced.",
   "kunci_resmi": false,
   "jawab": "Postulat bahwa atom tidak diciptakan dan tidak dimusnahkan dalam perubahan kimia, hanya disusun ulang (dasar Hukum Kekekalan Massa).",
-  "bahas": ["Massa sebelum reaksi: 100 g CaCO₃.", "Massa sesudah reaksi: 44 g CO₂ + 56 g CaO = 100 g.", "Massa total tidak berubah. Ini sesuai dengan postulat Dalton bahwa dalam reaksi kimia atom-atom hanya disusun ulang, tidak ada yang diciptakan atau dimusnahkan, sehingga massa total tetap."]
+  "bahas": [
+   "Massa sebelum reaksi: 100 g CaCO₃.",
+   "Massa sesudah reaksi: 44 g CO₂ + 56 g CaO = 100 g.",
+   "Massa total tidak berubah. Ini sesuai dengan postulat Dalton bahwa dalam reaksi kimia atom-atom hanya disusun ulang, tidak ada yang diciptakan atau dimusnahkan, sehingga massa total tetap."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-2-3", "bab": "pro", "no": 3, "bagian": "2.1 Early Ideas in Atomic Theory", "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
+  "id": "LT-HILL-1",
+  "src": "hill",
+  "bab": "lav",
+  "no": 1,
+  "bagian": "2.2 Scientific Laws - Conservation of Mass and Definite Proportions",
+  "url": "https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Chemistry_for_Changing_Times_(Hill_and_McCreary)/02%3A_Atoms/2.02%3A_Scientific_Laws_-_Conservation_of_Mass_and_Definite_Proportions",
+  "lokasi": "Bab 2, subbab 2.2 Scientific Laws - Conservation of Mass and Definite Proportions, Exercise 1",
+  "q": "Kalium hidroksida (KOH) mudah bereaksi dengan karbon dioksida (CO₂) menghasilkan kalium karbonat (K₂CO₃) dan air (H₂O). Berapa gram kalium karbonat yang dihasilkan jika 224,4 g KOH bereaksi dengan 88,0 g CO₂? Reaksi ini juga menghasilkan 36,0 g air.",
+  "asli": "Potassium hydroxide (KOH) readily reacts with carbon dioxide (CO₂) to produce Potassium carbonate (K₂CO₃) and water (H₂O). How many grams of potassium carbonate are produced if 224.4 g of KOH react with 88.0 g of CO₂? The reaction also produces 36.0 g of water.",
+  "kunci_resmi": true,
+  "jawab": "276,4 g kalium karbonat",
+  "bahas": [
+   "Hukum Kekekalan Massa: massa pereaksi = massa hasil reaksi.",
+   "Massa pereaksi = 224,4 g + 88,0 g = 312,4 g.",
+   "Massa hasil = massa K₂CO₃ + 36,0 g air = 312,4 g.",
+   "Massa K₂CO₃ = 312,4 g − 36,0 g = 276,4 g."
+  ]
+ },
+ {
+  "id": "OS-2-3",
+  "bab": "pro",
+  "no": 3,
+  "bagian": "2.1 Early Ideas in Atomic Theory",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
   "q": "Tentukan postulat teori Dalton yang dilanggar oleh pengamatan berikut: 59,95% massa satu sampel titanium dioksida adalah titanium; 60,10% massa sampel titanium dioksida yang lain adalah titanium.",
   "asli": "Identify the postulate of Dalton’s theory that is violated by the following observations: 59.95% of one sample of titanium dioxide is titanium; 60.10% of a different sample of titanium dioxide is titanium.",
   "kunci_resmi": true,
   "jawab": "Pengamatan ini melanggar postulat keempat Dalton: dalam suatu senyawa, jumlah atom tiap jenis (sehingga juga persentasenya) selalu memiliki perbandingan yang sama.",
-  "bahas": ["Kedua sampel adalah senyawa yang sama, yaitu titanium dioksida (TiO₂).", "Menurut Hukum Perbandingan Tetap (Proust), persen massa titanium dalam TiO₂ harus selalu sama, dari mana pun sampelnya.", "Persentase yang berbeda (59,95% dan 60,10%) bertentangan dengan postulat itu. Dalam praktik, selisih sekecil ini biasanya berasal dari pengotor atau kesalahan pengukuran."]
+  "bahas": [
+   "Kedua sampel adalah senyawa yang sama, yaitu titanium dioksida (TiO₂).",
+   "Menurut Hukum Perbandingan Tetap (Proust), persen massa titanium dalam TiO₂ harus selalu sama, dari mana pun sampelnya.",
+   "Persentase yang berbeda (59,95% dan 60,10%) bertentangan dengan postulat itu. Dalam praktik, selisih sekecil ini biasanya berasal dari pengotor atau kesalahan pengukuran."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-2-4", "bab": "dal", "no": 4, "bagian": "2.1 Early Ideas in Atomic Theory", "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
+  "id": "OS-3-33",
+  "src": "os",
+  "bab": "pro",
+  "no": 33,
+  "bagian": "3.2 Determining Empirical and Molecular Formulas",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Hitunglah dengan empat angka penting: (a) persen komposisi amonia, NH₃; (b) persen komposisi larutan pengawet foto (“hypo”), Na₂S₂O₃; (c) persen ion kalsium dalam Ca₃(PO₄)₂.",
+  "asli": "Calculate the following to four significant figures: (a) the percent composition of ammonia, NH₃ (b) the percent composition of photographic fixer solution (“hypo”), Na₂S₂O₃ (c) the percent of calcium ion in Ca₃(PO₄)₂",
+  "kunci_resmi": true,
+  "jawab": "(a) N = 82,24%, H = 17,76%; (b) Na = 29,08%, S = 40,56%, O = 30,36%; (c) Ca²⁺ = 38,76%",
+  "bahas": [
+   "Persen massa unsur = (jumlah atom × Ar unsur) ÷ Mr senyawa × 100%. Menurut Hukum Proust, nilai ini tetap untuk senyawa yang sama.",
+   "(a) Mr NH₃ = 14,007 + 3 × 1,008 = 17,031. %N = 14,007 ÷ 17,031 × 100% = 82,24%; %H = 3,024 ÷ 17,031 × 100% = 17,76%.",
+   "(b) Mr Na₂S₂O₃ = 2 × 22,990 + 2 × 32,06 + 3 × 15,999 = 158,10. %Na = 45,98 ÷ 158,10 = 29,08%; %S = 64,12 ÷ 158,10 = 40,56%; %O = 48,00 ÷ 158,10 = 30,36%.",
+   "(c) Mr Ca₃(PO₄)₂ = 3 × 40,078 + 2 × 30,974 + 8 × 15,999 = 310,17. %Ca = 120,23 ÷ 310,17 × 100% = 38,76%."
+  ]
+ },
+ {
+  "id": "OS-3-35",
+  "src": "os",
+  "bab": "pro",
+  "no": 35,
+  "bagian": "3.2 Determining Empirical and Molecular Formulas",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Tentukan persen amonia, NH₃, dalam Co(NH₃)₆Cl₃, dengan tiga angka penting.",
+  "asli": "Determine the percent ammonia, NH₃, in Co(NH₃)₆Cl₃, to three significant figures.",
+  "kunci_resmi": true,
+  "jawab": "38,2%",
+  "bahas": [
+   "Mr NH₃ = 17,031, jadi 6 NH₃ = 102,19.",
+   "Mr Co(NH₃)₆Cl₃ = 58,933 + 102,19 + 3 × 35,45 = 267,47.",
+   "% NH₃ = 102,19 ÷ 267,47 × 100% = 38,2%."
+  ]
+ },
+ {
+  "id": "OS-3-39",
+  "src": "os",
+  "bab": "pro",
+  "no": 39,
+  "bagian": "3.2 Determining Empirical and Molecular Formulas",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Suatu senyawa karbon dan hidrogen mengandung 92,3% C dan memiliki massa molar 78,1 g/mol. Apa rumus molekulnya?",
+  "asli": "A compound of carbon and hydrogen contains 92.3% C and has a molar mass of 78.1 g/mol. What is its molecular formula?",
+  "kunci_resmi": true,
+  "jawab": "C₆H₆",
+  "bahas": [
+   "Misalkan sampel 100 g: C = 92,3 g dan H = 100 − 92,3 = 7,7 g.",
+   "Mol C = 92,3 ÷ 12,011 = 7,68 mol; mol H = 7,7 ÷ 1,008 = 7,64 mol. Perbandingan C : H ≈ 1 : 1, jadi rumus empirisnya CH (massa 13,02).",
+   "Kelipatan = 78,1 ÷ 13,02 ≈ 6.",
+   "Rumus molekul = (CH)₆ = C₆H₆."
+  ]
+ },
+ {
+  "id": "OS-2-4",
+  "bab": "dal",
+  "no": 4,
+  "bagian": "2.1 Early Ideas in Atomic Theory",
+  "url": "https://openstax.org/books/chemistry-2e/pages/2-exercises",
   "q": "Sampel senyawa X, Y, dan Z dianalisis, dengan hasil seperti pada tabel. Apakah data ini memberi contoh hukum perbandingan tetap, hukum perbandingan berganda, bukan keduanya, atau keduanya? Apa yang disampaikan data ini tentang senyawa X, Y, dan Z?",
-  "tabel": [["Senyawa", "Keterangan", "Massa karbon", "Massa hidrogen"], ["X", "cairan bening, tidak berwarna, berbau tajam", "1,776 g", "0,148 g"], ["Y", "cairan bening, tidak berwarna, berbau tajam", "1,974 g", "0,329 g"], ["Z", "cairan bening, tidak berwarna, berbau tajam", "7,812 g", "0,651 g"]],
+  "tabel": [
+   [
+    "Senyawa",
+    "Keterangan",
+    "Massa karbon",
+    "Massa hidrogen"
+   ],
+   [
+    "X",
+    "cairan bening, tidak berwarna, berbau tajam",
+    "1,776 g",
+    "0,148 g"
+   ],
+   [
+    "Y",
+    "cairan bening, tidak berwarna, berbau tajam",
+    "1,974 g",
+    "0,329 g"
+   ],
+   [
+    "Z",
+    "cairan bening, tidak berwarna, berbau tajam",
+    "7,812 g",
+    "0,651 g"
+   ]
+  ],
   "asli": "Samples of compound X, Y, and Z are analyzed, with results shown here. [Table: X, Y, Z — clear, colorless, liquid with strong odor; mass of carbon 1.776 g, 1.974 g, 7.812 g; mass of hydrogen 0.148 g, 0.329 g, 0.651 g.] Do these data provide example(s) of the law of definite proportions, the law of multiple proportions, neither, or both? What do these data tell you about compounds X, Y, and Z?",
   "kunci_resmi": false,
   "jawab": "Keduanya. X dan Z punya perbandingan massa C : H yang sama (12 : 1), jadi kemungkinan besar senyawa yang sama (hukum perbandingan tetap). Y punya perbandingan 6 : 1, jadi senyawa lain dari unsur yang sama; untuk massa karbon yang sama, massa hidrogen X : Y = 1 : 2 (hukum perbandingan berganda).",
-  "bahas": ["Hitung perbandingan massa C : H tiap sampel.", "X: 1,776 ÷ 0,148 = 12,0 → C : H = 12 : 1.", "Y: 1,974 ÷ 0,329 = 6,0 → C : H = 6 : 1.", "Z: 7,812 ÷ 0,651 = 12,0 → C : H = 12 : 1.", "X dan Z berbeda massanya tetapi perbandingannya sama persis, jadi keduanya kemungkinan besar senyawa yang sama. Ini contoh Hukum Perbandingan Tetap.", "Untuk 12 g karbon, X mengandung 1 g hidrogen dan Y mengandung 2 g hidrogen. Perbandingan 1 : 2 adalah bilangan bulat sederhana. Ini contoh Hukum Perbandingan Berganda.", "Kesimpulan: data menunjukkan kedua hukum. X dan Z senyawa yang sama, sedangkan Y senyawa lain yang tersusun dari karbon dan hidrogen juga."]
+  "bahas": [
+   "Hitung perbandingan massa C : H tiap sampel.",
+   "X: 1,776 ÷ 0,148 = 12,0 → C : H = 12 : 1.",
+   "Y: 1,974 ÷ 0,329 = 6,0 → C : H = 6 : 1.",
+   "Z: 7,812 ÷ 0,651 = 12,0 → C : H = 12 : 1.",
+   "X dan Z berbeda massanya tetapi perbandingannya sama persis, jadi keduanya kemungkinan besar senyawa yang sama. Ini contoh Hukum Perbandingan Tetap.",
+   "Untuk 12 g karbon, X mengandung 1 g hidrogen dan Y mengandung 2 g hidrogen. Perbandingan 1 : 2 adalah bilangan bulat sederhana. Ini contoh Hukum Perbandingan Berganda.",
+   "Kesimpulan: data menunjukkan kedua hukum. X dan Z senyawa yang sama, sedangkan Y senyawa lain yang tersusun dari karbon dan hidrogen juga."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-71", "bab": "gay", "no": 71, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "LT-WS-4",
+  "src": "ws",
+  "bab": "gay",
+  "no": 4,
+  "bagian": "Gases: Law of Combining Volumes (Worksheet)",
+  "url": "https://chem.libretexts.org/Ancillary_Materials/Worksheets/Worksheets%3A_General_Chemistry/Worksheets%3A_General_Chemistry_(Traditional)/Gases%3A_Law_of_Combining_Volumes_(Worksheet)",
+  "lokasi": "soal Q4",
+  "q": "Di dalam ruang pembakaran terdapat 5 L karbon monoksida dan 2,5 L oksigen, lalu dinyalakan pada 298 K dan tekanan 1 atmosfer. Dengan menganggap pembakaran sempurna dan tidak ada gas yang hilang, berapa volume karbon dioksida yang terbentuk pada 298 K dan tekanan 1 atmosfer?",
+  "asli": "In a combustion chamber containing 5 L of carbon monoxide and 2.5 L of oxygen is ignited at 298 K and 1 atmosphere pressure. Assuming complete combustion and no loss of gas, what will be the volume of carbon dioxide formed at 298 K and 1 atmosphere pressure?",
+  "kunci_resmi": true,
+  "jawab": "5 L karbon dioksida",
+  "bahas": [
+   "Persamaan reaksi setara: 2 CO + O₂ → 2 CO₂.",
+   "Perbandingan volume 2 : 1 : 2 sesuai Hukum Gay-Lussac, karena semua gas diukur pada suhu dan tekanan yang sama.",
+   "5 L CO tepat bereaksi dengan 2,5 L O₂ dan menghasilkan 5 L CO₂."
+  ]
+ },
+ {
+  "id": "LT-WS-7",
+  "src": "ws",
+  "bab": "gay",
+  "no": 7,
+  "bagian": "Gases: Law of Combining Volumes (Worksheet)",
+  "url": "https://chem.libretexts.org/Ancillary_Materials/Worksheets/Worksheets%3A_General_Chemistry/Worksheets%3A_General_Chemistry_(Traditional)/Gases%3A_Law_of_Combining_Volumes_(Worksheet)",
+  "lokasi": "soal Q7",
+  "q": "Air cair dapat diuraikan menjadi hidrogen dan oksigen pada kondisi yang sesuai (misalnya elektrolisis) melalui reaksi setara: 2 H₂O(l) → 2 H₂(g) + O₂(g). Jika suatu percobaan menghasilkan 2500 cm³ gas H₂, berapa volume O₂ yang dihasilkan pada suhu dan tekanan yang sama?",
+  "asli": "Liquid water can be decomposed into hydrogen and oxygen under suitable conditions (e.g., electrolysis) via the balanced reaction: 2H₂O(l) → 2H₂(g) + O₂(g). If an experiment generates 2500 cm³ of H₂ gas, what volume of O₂ is generated under the same conditions of temperature and pressure?",
+  "kunci_resmi": true,
+  "jawab": "1250 cm³ O₂",
+  "bahas": [
+   "Hukum Gay-Lussac hanya berlaku untuk zat berwujud gas: di sini H₂ dan O₂, bukan air cair.",
+   "Perbandingan koefisien H₂ : O₂ = 2 : 1.",
+   "V O₂ = 2500 cm³ × 1/2 = 1250 cm³."
+  ]
+ },
+ {
+  "id": "OS-9-71",
+  "bab": "gay",
+  "no": 71,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Hitunglah volume oksigen yang diperlukan untuk membakar 12,00 L gas etana, C₂H₆, menjadi karbon dioksida dan air, jika volume C₂H₆ dan O₂ diukur pada suhu dan tekanan yang sama.",
   "asli": "Calculate the volume of oxygen required to burn 12.00 L of ethane gas, C₂H₆, to produce carbon dioxide and water, if the volumes of C₂H₆ and O₂ are measured under the same conditions of temperature and pressure.",
   "kunci_resmi": true,
   "jawab": "42,00 L",
-  "bahas": ["Persamaan reaksi setara: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O.", "Pada suhu dan tekanan sama, perbandingan volume = perbandingan koefisien (Hukum Gay-Lussac).", "V O₂ = 12,00 L × 7/2 = 42,00 L."]
+  "bahas": [
+   "Persamaan reaksi setara: 2 C₂H₆ + 7 O₂ → 4 CO₂ + 6 H₂O.",
+   "Pada suhu dan tekanan sama, perbandingan volume = perbandingan koefisien (Hukum Gay-Lussac).",
+   "V O₂ = 12,00 L × 7/2 = 42,00 L."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-72", "bab": "gay", "no": 72, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "OS-9-72",
+  "bab": "gay",
+  "no": 72,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Berapa volume O₂ pada STP yang diperlukan untuk mengoksidasi 8,0 L NO pada STP menjadi NO₂? Berapa volume NO₂ yang dihasilkan pada STP?",
   "asli": "What volume of O₂ at STP is required to oxidize 8.0 L of NO at STP to NO₂? What volume of NO₂ is produced at STP?",
   "kunci_resmi": false,
   "jawab": "O₂ yang diperlukan 4,0 L; NO₂ yang dihasilkan 8,0 L.",
-  "bahas": ["Persamaan reaksi setara: 2 NO + O₂ → 2 NO₂.", "Semua gas diukur pada keadaan yang sama (STP), jadi perbandingan volume = perbandingan koefisien = 2 : 1 : 2.", "V O₂ = 8,0 L × 1/2 = 4,0 L.", "V NO₂ = 8,0 L × 2/2 = 8,0 L."]
+  "bahas": [
+   "Persamaan reaksi setara: 2 NO + O₂ → 2 NO₂.",
+   "Semua gas diukur pada keadaan yang sama (STP), jadi perbandingan volume = perbandingan koefisien = 2 : 1 : 2.",
+   "V O₂ = 8,0 L × 1/2 = 4,0 L.",
+   "V NO₂ = 8,0 L × 2/2 = 8,0 L."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-74", "bab": "gay", "no": 74, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "OS-9-74",
+  "bab": "gay",
+  "no": 74,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Metanol, CH₃OH, diproduksi di industri melalui reaksi berikut: CO(g) + 2 H₂(g) → CH₃OH(g) (katalis tembaga, 300 °C, 300 atm). Dengan menganggap gas-gas berperilaku sebagai gas ideal, tentukan perbandingan volume total pereaksi terhadap volume akhir.",
   "asli": "Methanol, CH₃OH, is produced industrially by the following reaction: CO(g) + 2H₂(g) → CH₃OH(g) (copper catalyst, 300 °C, 300 atm). Assuming that the gases behave as ideal gases, find the ratio of the total volume of the reactants to the final volume.",
   "kunci_resmi": false,
   "jawab": "3 : 1",
-  "bahas": ["Pada suhu dan tekanan sama, perbandingan volume gas = perbandingan koefisien.", "Volume pereaksi: 1 bagian CO + 2 bagian H₂ = 3 bagian.", "Volume hasil: 1 bagian CH₃OH.", "Perbandingan volume total pereaksi : volume akhir = 3 : 1."]
+  "bahas": [
+   "Pada suhu dan tekanan sama, perbandingan volume gas = perbandingan koefisien.",
+   "Volume pereaksi: 1 bagian CO + 2 bagian H₂ = 3 bagian.",
+   "Volume hasil: 1 bagian CH₃OH.",
+   "Perbandingan volume total pereaksi : volume akhir = 3 : 1."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-76", "bab": "gay", "no": 76, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "OS-9-76",
+  "bab": "gay",
+  "no": 76,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Sebanyak 2,50 L sampel gas tak berwarna pada STP terurai menghasilkan 2,50 L N₂ dan 1,25 L O₂ pada STP. Gas tak berwarna apakah itu?",
   "asli": "A 2.50-L sample of a colorless gas at STP decomposed to give 2.50 L of N₂ and 1.25 L of O₂ at STP. What is the colorless gas?",
   "kunci_resmi": false,
   "jawab": "N₂O (dinitrogen monoksida)",
-  "bahas": ["Perbandingan volume gas X : N₂ : O₂ = 2,50 : 2,50 : 1,25 = 2 : 2 : 1.", "Pada suhu dan tekanan sama, perbandingan volume = perbandingan koefisien: 2 X → 2 N₂ + 1 O₂.", "Atom di kanan: 4 N dan 2 O. Dibagi 2 molekul X, tiap molekul X berisi 2 N dan 1 O.", "Jadi X = N₂O."]
+  "bahas": [
+   "Perbandingan volume gas X : N₂ : O₂ = 2,50 : 2,50 : 1,25 = 2 : 2 : 1.",
+   "Pada suhu dan tekanan sama, perbandingan volume = perbandingan koefisien: 2 X → 2 N₂ + 1 O₂.",
+   "Atom di kanan: 4 N dan 2 O. Dibagi 2 molekul X, tiap molekul X berisi 2 N dan 1 O.",
+   "Jadi X = N₂O."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-55", "bab": "gay", "no": 55, "stp": true, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "SA-6.4-2",
+  "src": "ball",
+  "bab": "gay",
+  "no": 2,
+  "bagian": "6.4 Other Gas Laws",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s10-04-other-gas-laws.html",
+  "lokasi": "Bab 6, subbab 6.4 Other Gas Laws, Exercises nomor 2",
+  "q": "Nyatakan hukum Avogadro.",
+  "asli": "State Avogadro’s law.",
+  "kunci_resmi": false,
+  "jawab": "Pada suhu dan tekanan yang sama, gas-gas yang volumenya sama mengandung jumlah partikel (jumlah mol) yang sama. Secara matematis V₁/n₁ = V₂/n₂.",
+  "bahas": [
+   "Buku ini menuliskan hukum Avogadro sebagai V₁/n₁ = V₂/n₂ pada suhu dan tekanan tetap.",
+   "Artinya volume gas sebanding dengan jumlah molnya."
+  ]
+ },
+ {
+  "id": "SA-6.4-5",
+  "src": "ball",
+  "bab": "gay",
+  "no": 5,
+  "bagian": "6.4 Other Gas Laws",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s10-04-other-gas-laws.html",
+  "lokasi": "Bab 6, subbab 6.4 Other Gas Laws, Exercises nomor 5",
+  "q": "Jika 3,45 × 10²² atom Ar memiliki volume 1,55 L pada suhu dan tekanan tertentu, berapa volume 6,00 × 10²³ atom Ar pada suhu dan tekanan yang sama?",
+  "asli": "If 3.45 × 10²² atoms of Ar have a volume of 1.55 L at a certain temperature and pressure, what volume do 6.00 × 10²³ atoms of Ar have at the same temperature and pressure?",
+  "kunci_resmi": true,
+  "jawab": "27,0 L",
+  "bahas": [
+   "Pada suhu dan tekanan sama, volume sebanding dengan jumlah partikel: V₁/N₁ = V₂/N₂.",
+   "V₂ = 1,55 L × (6,00 × 10²³ ÷ 3,45 × 10²²) = 1,55 L × 17,39 = 27,0 L."
+  ]
+ },
+ {
+  "id": "SA-6.4-6",
+  "src": "ball",
+  "bab": "gay",
+  "no": 6,
+  "bagian": "6.4 Other Gas Laws",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s10-04-other-gas-laws.html",
+  "lokasi": "Bab 6, subbab 6.4 Other Gas Laws, Exercises nomor 6",
+  "q": "Jika 5,55 × 10²² atom He menempati volume 2,06 L pada 0 °C dan tekanan 1,00 atm, berapa volume yang ditempati 2,08 × 10²³ atom He pada kondisi yang sama?",
+  "asli": "If 5.55 × 10²² atoms of He occupy a volume of 2.06 L at 0°C at 1.00 atm pressure, what volume do 2.08 × 10²³ atoms of He occupy under the same conditions?",
+  "kunci_resmi": false,
+  "jawab": "7,72 L",
+  "bahas": [
+   "Kondisi sama, jadi V₁/N₁ = V₂/N₂.",
+   "V₂ = 2,06 L × (2,08 × 10²³ ÷ 5,55 × 10²²) = 2,06 L × 3,748 = 7,72 L."
+  ]
+ },
+ {
+  "id": "SA-6.4-7",
+  "src": "ball",
+  "bab": "gay",
+  "no": 7,
+  "bagian": "6.4 Other Gas Laws",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s10-04-other-gas-laws.html",
+  "lokasi": "Bab 6, subbab 6.4 Other Gas Laws, Exercises nomor 7",
+  "q": "Gunakan hukum Avogadro untuk menentukan volume akhir suatu gas yang volume awalnya 6,72 L, jumlah awalnya 3,88 mol, dan jumlah akhirnya 6,10 mol. Anggap tekanan dan suhu tetap.",
+  "asli": "Use Avogadro’s law to determine the final volume of a gas whose initial volume is 6.72 L, initial amount is 3.88 mol, and final amount is 6.10 mol. Assume pressure and temperature are held constant.",
+  "kunci_resmi": true,
+  "jawab": "10,6 L",
+  "bahas": [
+   "V₁/n₁ = V₂/n₂.",
+   "V₂ = 6,72 L × 6,10 mol ÷ 3,88 mol = 10,6 L."
+  ]
+ },
+ {
+  "id": "SA-6.4-8",
+  "src": "ball",
+  "bab": "gay",
+  "no": 8,
+  "bagian": "6.4 Other Gas Laws",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s10-04-other-gas-laws.html",
+  "lokasi": "Bab 6, subbab 6.4 Other Gas Laws, Exercises nomor 8",
+  "q": "Gunakan hukum Avogadro untuk menentukan jumlah akhir suatu gas yang volume awalnya 885 mL, jumlah awalnya 0,552 mol, dan volume akhirnya 1.477 mL. Anggap tekanan dan suhu tetap.",
+  "asli": "Use Avogadro’s law to determine the final amount of a gas whose initial volume is 885 mL, initial amount is 0.552 mol, and final volume is 1,477 mL. Assume pressure and temperature are held constant.",
+  "kunci_resmi": false,
+  "jawab": "0,921 mol",
+  "bahas": [
+   "V₁/n₁ = V₂/n₂, jadi n₂ = n₁ × V₂ ÷ V₁.",
+   "n₂ = 0,552 mol × 1477 mL ÷ 885 mL = 0,921 mol."
+  ]
+ },
+ {
+  "id": "OS-9-42",
+  "src": "os",
+  "bab": "gay",
+  "no": 42,
+  "bagian": "9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "q": "Satu liter gas metana, CH₄, pada STP mengandung lebih banyak atom hidrogen daripada satu liter gas hidrogen murni, H₂, pada STP. Dengan hukum Avogadro sebagai titik awal, jelaskan mengapa.",
+  "asli": "A liter of methane gas, CH₄, at STP contains more atoms of hydrogen than does a liter of pure hydrogen gas, H₂, at STP. Using Avogadro’s law as a starting point, explain why.",
+  "kunci_resmi": false,
+  "jawab": "Kedua liter gas berisi jumlah molekul yang sama, tetapi tiap molekul CH₄ punya 4 atom H sedangkan tiap molekul H₂ hanya 2 atom H, jadi metana berisi dua kali lebih banyak atom hidrogen.",
+  "bahas": [
+   "Hukum Avogadro: pada suhu dan tekanan sama, volume gas yang sama berisi jumlah molekul yang sama.",
+   "Jadi 1 L CH₄ dan 1 L H₂ pada STP berisi jumlah molekul yang sama, misalnya N molekul.",
+   "Atom H dalam CH₄ = 4N; atom H dalam H₂ = 2N.",
+   "Metana berisi 2 kali lebih banyak atom hidrogen."
+  ]
+ },
+ {
+  "id": "OS-3-3",
+  "src": "os",
+  "bab": "gay",
+  "no": 3,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Hitunglah massa molekul atau massa rumus dari: (a) P₄; (b) H₂O; (c) Ca(NO₃)₂; (d) CH₃CO₂H (asam asetat); (e) C₁₂H₂₂O₁₁ (sukrosa, gula tebu).",
+  "asli": "Calculate the molecular or formula mass of each of the following: (a) P₄ (b) H₂O (c) Ca(NO₃)₂ (d) CH₃CO₂H (acetic acid) (e) C₁₂H₂₂O₁₁ (sucrose, cane sugar)",
+  "kunci_resmi": true,
+  "jawab": "(a) 123,896 sma; (b) 18,015 sma; (c) 164,086 sma; (d) 60,052 sma; (e) 342,297 sma",
+  "bahas": [
+   "Massa molekul = jumlah (Ar × banyak atom). Ar: H 1,008; C 12,011; N 14,007; O 15,999; P 30,974; Ca 40,078.",
+   "(a) 4 × 30,974 = 123,896.",
+   "(b) 2 × 1,008 + 15,999 = 18,015.",
+   "(c) 40,078 + 2 × 14,007 + 6 × 15,999 = 164,086.",
+   "(d) 2 × 12,011 + 4 × 1,008 + 2 × 15,999 = 60,052.",
+   "(e) 12 × 12,011 + 22 × 1,008 + 11 × 15,999 = 342,297."
+  ]
+ },
+ {
+  "id": "OS-3-7",
+  "src": "os",
+  "bab": "gay",
+  "no": 7,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Tulislah satu kalimat yang menjelaskan cara menentukan jumlah mol suatu senyawa dalam massa senyawa yang diketahui, dengan memakai rumus molekulnya.",
+  "asli": "Write a sentence that describes how to determine the number of moles of a compound in a known mass of the compound using its molecular formula.",
+  "kunci_resmi": true,
+  "jawab": "Pakai rumus molekul untuk mencari massa molar; jumlah mol diperoleh dengan membagi massa senyawa dengan massa molarnya dalam gram.",
+  "bahas": [
+   "Rumus: n = massa ÷ Mr (massa molar dalam g/mol)."
+  ]
+ },
+ {
+  "id": "OS-3-9",
+  "src": "os",
+  "bab": "gay",
+  "no": 9,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Manakah yang mengandung massa oksigen paling besar: 0,75 mol etanol (C₂H₅OH), 0,60 mol asam format (HCO₂H), atau 1,0 mol air (H₂O)? Jelaskan alasannya.",
+  "asli": "Which contains the greatest mass of oxygen: 0.75 mol of ethanol (C₂H₅OH), 0.60 mol of formic acid (HCO₂H), or 1.0 mol of water (H₂O)? Explain why.",
+  "kunci_resmi": true,
+  "jawab": "Asam format. Rumusnya punya dua atom oksigen, dua kali lebih banyak dari dua senyawa lainnya, jadi 0,60 mol asam format setara dengan 1,20 mol senyawa yang berisi satu atom oksigen.",
+  "bahas": [
+   "Mol atom O: etanol 0,75 × 1 = 0,75 mol; asam format 0,60 × 2 = 1,20 mol; air 1,0 × 1 = 1,0 mol.",
+   "Massa O: 0,75 × 16,00 = 12,0 g; 1,20 × 16,00 = 19,2 g; 1,0 × 16,00 = 16,0 g.",
+   "Paling besar: asam format."
+  ]
+ },
+ {
+  "id": "OS-3-11",
+  "src": "os",
+  "bab": "gay",
+  "no": 11,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Bagaimana massa molekul dan massa molar suatu senyawa itu sama, dan bagaimana keduanya berbeda?",
+  "asli": "How are the molecular mass and the molar mass of a compound similar and how are they different?",
+  "kunci_resmi": true,
+  "jawab": "Nilai angkanya sama, tetapi satuannya berbeda: massa molekul adalah massa 1 molekul (sma), sedangkan massa molar adalah massa 6,022 × 10²³ molekul (gram per mol).",
+  "bahas": [
+   "Contoh: massa molekul H₂O = 18,015 sma; massa molar H₂O = 18,015 g/mol."
+  ]
+ },
+ {
+  "id": "OS-3-13",
+  "src": "os",
+  "bab": "gay",
+  "no": 13,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Hitunglah massa molar dari: (a) S₈; (b) C₅H₁₂; (c) Sc₂(SO₄)₃; (d) CH₃COCH₃ (aseton); (e) C₆H₁₂O₆ (glukosa).",
+  "asli": "Calculate the molar mass of each of the following: (a) S₈ (b) C₅H₁₂ (c) Sc₂(SO₄)₃ (d) CH₃COCH₃ (acetone) (e) C₆H₁₂O₆ (glucose)",
+  "kunci_resmi": true,
+  "jawab": "(a) 256,48 g/mol; (b) 72,150 g/mol; (c) 378,103 g/mol; (d) 58,080 g/mol; (e) 180,158 g/mol",
+  "bahas": [
+   "Massa molar = jumlah (Ar × banyak atom), satuannya g/mol.",
+   "(a) 8 × 32,06 = 256,48.",
+   "(b) 5 × 12,011 + 12 × 1,008 = 72,15.",
+   "(c) 2 × 44,956 + 3 × (32,06 + 4 × 15,999) = 378,10.",
+   "(d) 3 × 12,011 + 6 × 1,008 + 15,999 = 58,08.",
+   "(e) 6 × 12,011 + 12 × 1,008 + 6 × 15,999 = 180,16.",
+   "Selisih di angka terakhir bisa muncul karena pembulatan nilai Ar."
+  ]
+ },
+ {
+  "id": "OS-3-21",
+  "src": "os",
+  "bab": "gay",
+  "no": 21,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Tentukan massa dalam gram dari: (a) 0,600 mol atom oksigen; (b) 0,600 mol molekul oksigen, O₂; (c) 0,600 mol molekul ozon, O₃.",
+  "asli": "Determine the mass in grams of each of the following: (a) 0.600 mol of oxygen atoms (b) 0.600 mol of oxygen molecules, O₂ (c) 0.600 mol of ozone molecules, O₃",
+  "kunci_resmi": true,
+  "jawab": "(a) 9,60 g; (b) 19,2 g; (c) 28,8 g",
+  "bahas": [
+   "massa = n × massa molar.",
+   "(a) 0,600 × 16,00 = 9,60 g.",
+   "(b) 0,600 × 32,00 = 19,2 g.",
+   "(c) 0,600 × 48,00 = 28,8 g."
+  ]
+ },
+ {
+  "id": "OS-3-23",
+  "src": "os",
+  "bab": "gay",
+  "no": 23,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Tentukan jumlah atom dan massa zirkonium, silikon, dan oksigen dalam 0,3384 mol zirkon, ZrSiO₄, sejenis batu semimulia.",
+  "asli": "Determine the number of atoms and the mass of zirconium, silicon, and oxygen found in 0.3384 mol of zircon, ZrSiO₄, a semiprecious stone.",
+  "kunci_resmi": true,
+  "jawab": "Zr: 2,038 × 10²³ atom, 30,87 g; Si: 2,038 × 10²³ atom, 9,504 g; O: 8,151 × 10²³ atom, 21,66 g",
+  "bahas": [
+   "Dalam 1 mol ZrSiO₄ ada 1 mol Zr, 1 mol Si, dan 4 mol O.",
+   "Zr dan Si: 0,3384 mol × 6,022 × 10²³ = 2,038 × 10²³ atom. Massa Zr = 0,3384 × 91,224 = 30,87 g; massa Si = 0,3384 × 28,086 = 9,504 g.",
+   "O: 4 × 0,3384 = 1,3536 mol → 8,151 × 10²³ atom; massa = 1,3536 × 15,999 = 21,66 g."
+  ]
+ },
+ {
+  "id": "OS-3-27",
+  "src": "os",
+  "bab": "gay",
+  "no": 27,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Berlian Cullinan adalah berlian alami terbesar yang pernah ditemukan (25 Januari 1905). Beratnya 3104 karat (1 karat = 200 mg). Berapa banyak atom karbon dalam batu itu?",
+  "asli": "The Cullinan diamond was the largest natural diamond ever found (January 25, 1905). It weighed 3104 carats (1 carat = 200 mg). How many carbon atoms were present in the stone?",
+  "kunci_resmi": true,
+  "jawab": "3,113 × 10²⁵ atom C",
+  "bahas": [
+   "Massa = 3104 × 200 mg = 620.800 mg = 620,8 g.",
+   "Mol C = 620,8 g ÷ 12,011 g/mol = 51,69 mol.",
+   "Jumlah atom = 51,69 × 6,022 × 10²³ = 3,113 × 10²⁵."
+  ]
+ },
+ {
+  "id": "OS-3-31",
+  "src": "os",
+  "bab": "gay",
+  "no": 31,
+  "bagian": "3.1 Formula Mass and the Mole Concept",
+  "url": "https://openstax.org/books/chemistry-2e/pages/3-exercises",
+  "q": "Manakah yang jumlah molekulnya paling sedikit? (a) 20,0 g H₂O (18,02 g/mol); (b) 77,0 g CH₄ (16,06 g/mol); (c) 68,0 g C₃H₆ (42,08 g/mol); (d) 100,0 g N₂O (44,02 g/mol); (e) 84,0 g HF (20,01 g/mol).",
+  "asli": "Which of the following represents the least number of molecules? (a) 20.0 g of H₂O (18.02 g/mol) (b) 77.0 g of CH₄ (16.06 g/mol) (c) 68.0 g of C₃H₆ (42.08 g/mol) (d) 100.0 g of N₂O (44.02 g/mol) (e) 84.0 g of HF (20.01 g/mol)",
+  "kunci_resmi": true,
+  "jawab": "(a) 20,0 g H₂O, karena jumlah molnya paling sedikit.",
+  "bahas": [
+   "Jumlah molekul sebanding dengan jumlah mol, n = massa ÷ massa molar.",
+   "(a) 1,11 mol; (b) 4,79 mol; (c) 1,62 mol; (d) 2,27 mol; (e) 4,20 mol.",
+   "Paling sedikit: H₂O."
+  ]
+ },
+ {
+  "id": "SA-5.2-1",
+  "src": "ball",
+  "bab": "gay",
+  "no": 1,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 1",
+  "q": "Berapa banyak atom dalam 4,55 mol Fe?",
+  "asli": "How many atoms are present in 4.55 mol of Fe?",
+  "kunci_resmi": true,
+  "jawab": "2,74 × 10²⁴ atom",
+  "bahas": [
+   "N = n × 6,022 × 10²³ = 4,55 × 6,022 × 10²³ = 2,74 × 10²⁴ atom."
+  ]
+ },
+ {
+  "id": "SA-5.2-3",
+  "src": "ball",
+  "bab": "gay",
+  "no": 3,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 3",
+  "q": "Berapa banyak molekul dalam 2,509 mol H₂S?",
+  "asli": "How many molecules are present in 2.509 mol of H₂S?",
+  "kunci_resmi": true,
+  "jawab": "1,511 × 10²⁴ molekul",
+  "bahas": [
+   "N = 2,509 × 6,022 × 10²³ = 1,511 × 10²⁴ molekul."
+  ]
+ },
+ {
+  "id": "SA-5.2-5",
+  "src": "ball",
+  "bab": "gay",
+  "no": 5,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 5",
+  "q": "Berapa mol yang ada dalam 3,55 × 10²⁴ atom Pb?",
+  "asli": "How many moles are present in 3.55 × 10²⁴ Pb atoms?",
+  "kunci_resmi": true,
+  "jawab": "5,90 mol",
+  "bahas": [
+   "n = N ÷ 6,022 × 10²³ = 3,55 × 10²⁴ ÷ 6,022 × 10²³ = 5,90 mol."
+  ]
+ },
+ {
+  "id": "SA-5.2-7",
+  "src": "ball",
+  "bab": "gay",
+  "no": 7,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 7",
+  "q": "Berapa mol yang ada dalam 1,00 × 10²³ molekul PF₃?",
+  "asli": "How many moles are present in 1.00 × 10²³ PF₃ molecules?",
+  "kunci_resmi": true,
+  "jawab": "0,166 mol",
+  "bahas": [
+   "n = 1,00 × 10²³ ÷ 6,022 × 10²³ = 0,166 mol."
+  ]
+ },
+ {
+  "id": "SA-5.2-9",
+  "src": "ball",
+  "bab": "gay",
+  "no": 9,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 9",
+  "q": "Tentukan massa molar dari: (a) Si; (b) SiH₄; (c) K₂O.",
+  "asli": "Determine the molar mass of each substance. (a) Si (b) SiH₄ (c) K₂O",
+  "kunci_resmi": true,
+  "jawab": "(a) 28,086 g; (b) 32,118 g; (c) 94,195 g (per mol)",
+  "bahas": [
+   "(a) Ar Si = 28,086.",
+   "(b) 28,086 + 4 × 1,008 = 32,118.",
+   "(c) 2 × 39,098 + 15,999 = 94,195."
+  ]
+ },
+ {
+  "id": "SA-5.2-11",
+  "src": "ball",
+  "bab": "gay",
+  "no": 11,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 11",
+  "q": "Tentukan massa molar dari: (a) Al; (b) Al₂O₃; (c) CoCl₃.",
+  "asli": "Determine the molar mass of each substance. (a) Al (b) Al₂O₃ (c) CoCl₃",
+  "kunci_resmi": true,
+  "jawab": "(a) 26,981 g; (b) 101,959 g; (c) 165,292 g (per mol)",
+  "bahas": [
+   "(a) Ar Al = 26,98.",
+   "(b) 2 × 26,98 + 3 × 16,00 = 101,96.",
+   "(c) 58,93 + 3 × 35,45 = 165,28. Selisih di angka terakhir karena pembulatan nilai Ar."
+  ]
+ },
+ {
+  "id": "SA-5.2-13",
+  "src": "ball",
+  "bab": "gay",
+  "no": 13,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 13",
+  "q": "Berapa massa 4,44 mol Rb?",
+  "asli": "What is the mass of 4.44 mol of Rb?",
+  "kunci_resmi": true,
+  "jawab": "379 g",
+  "bahas": [
+   "massa = n × Ar = 4,44 × 85,47 = 379 g."
+  ]
+ },
+ {
+  "id": "SA-5.2-15",
+  "src": "ball",
+  "bab": "gay",
+  "no": 15,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 15",
+  "q": "Berapa massa 12,34 mol Al₂(SO₄)₃?",
+  "asli": "What is the mass of 12.34 mol of Al₂(SO₄)₃?",
+  "kunci_resmi": true,
+  "jawab": "4.222 g",
+  "bahas": [
+   "Mr Al₂(SO₄)₃ = 2 × 26,98 + 3 × (32,06 + 4 × 16,00) = 342,15.",
+   "massa = 12,34 × 342,15 = 4.222 g."
+  ]
+ },
+ {
+  "id": "SA-5.2-17",
+  "src": "ball",
+  "bab": "gay",
+  "no": 17,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 17",
+  "q": "Berapa mol yang ada dalam 45,6 g CO?",
+  "asli": "How many moles are present in 45.6 g of CO?",
+  "kunci_resmi": true,
+  "jawab": "1,63 mol",
+  "bahas": [
+   "Mr CO = 12,011 + 15,999 = 28,010.",
+   "n = 45,6 ÷ 28,010 = 1,63 mol."
+  ]
+ },
+ {
+  "id": "SA-5.2-19",
+  "src": "ball",
+  "bab": "gay",
+  "no": 19,
+  "bagian": "5.2 The Mole",
+  "url": "https://saylordotorg.github.io/text_introductory-chemistry/s09-02-the-mole.html",
+  "lokasi": "Bab 5, subbab 5.2 The Mole, Exercises nomor 19",
+  "q": "Berapa mol yang ada dalam 1,223 g SF₆?",
+  "asli": "How many moles are present in 1.223 g of SF₆?",
+  "kunci_resmi": true,
+  "jawab": "0,008374 mol",
+  "bahas": [
+   "Mr SF₆ = 32,06 + 6 × 19,00 = 146,05.",
+   "n = 1,223 ÷ 146,05 = 0,008374 mol."
+  ]
+ },
+ {
+  "id": "OS-9-55",
+  "bab": "gay",
+  "no": 55,
+  "stp": true,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Massa jenis suatu gas fluorida dari fosfor adalah 3,93 g/L pada STP. Hitunglah massa molar fluorida ini dan tentukan rumus molekulnya.",
   "asli": "The density of a certain gaseous fluoride of phosphorus is 3.93 g/L at STP. Calculate the molar mass of this fluoride and determine its molecular formula.",
   "kunci_resmi": true,
   "jawab": "88,1 g/mol; PF₃",
-  "bahas": ["Pada STP, 1 mol gas bervolume sekitar 22,4 L (buku memakai 22,414 L).", "Massa molar = massa jenis × volume molar = 3,93 g/L × 22,414 L/mol ≈ 88,1 g/mol.", "Coba PFₓ: Ar P = 31,0 dan Ar F = 19,0. 31,0 + 3 × 19,0 = 88,0 g/mol, paling dekat dengan 88,1.", "Jadi rumus molekulnya PF₃."]
+  "bahas": [
+   "Pada STP, 1 mol gas bervolume sekitar 22,4 L (buku memakai 22,414 L).",
+   "Massa molar = massa jenis × volume molar = 3,93 g/L × 22,414 L/mol ≈ 88,1 g/mol.",
+   "Coba PFₓ: Ar P = 31,0 dan Ar F = 19,0. 31,0 + 3 × 19,0 = 88,0 g/mol, paling dekat dengan 88,1.",
+   "Jadi rumus molekulnya PF₃."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-60", "bab": "gay", "no": 60, "stp": true, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "OS-9-60",
+  "bab": "gay",
+  "no": 60,
+  "stp": true,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Campuran 0,200 g H₂, 1,00 g N₂, dan 0,820 g Ar disimpan dalam wadah tertutup pada STP. Tentukan volume wadah tersebut, dengan menganggap gas-gas itu berperilaku ideal.",
   "asli": "A mixture of 0.200 g of H₂, 1.00 g of N₂, and 0.820 g of Ar is stored in a closed container at STP. Find the volume of the container, assuming that the gases exhibit ideal behavior.",
   "kunci_resmi": false,
   "jawab": "Sekitar 3,48 L",
-  "bahas": ["Hitung mol tiap gas (Mr H₂ = 2,016; N₂ = 28,01; Ar = 39,95).", "n H₂ = 0,200 ÷ 2,016 = 0,0992 mol.", "n N₂ = 1,00 ÷ 28,01 = 0,0357 mol.", "n Ar = 0,820 ÷ 39,95 = 0,0205 mol.", "Mol total = 0,0992 + 0,0357 + 0,0205 = 0,1554 mol.", "Pada STP: V = 0,1554 mol × 22,4 L/mol ≈ 3,48 L."]
+  "bahas": [
+   "Hitung mol tiap gas (Mr H₂ = 2,016; N₂ = 28,01; Ar = 39,95).",
+   "n H₂ = 0,200 ÷ 2,016 = 0,0992 mol.",
+   "n N₂ = 1,00 ÷ 28,01 = 0,0357 mol.",
+   "n Ar = 0,820 ÷ 39,95 = 0,0205 mol.",
+   "Mol total = 0,0992 + 0,0357 + 0,0205 = 0,1554 mol.",
+   "Pada STP: V = 0,1554 mol × 22,4 L/mol ≈ 3,48 L."
+  ],
+  "src": "os"
  },
  {
-  "id": "OS-9-77", "bab": "gay", "no": 77, "stp": true, "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions", "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
+  "id": "OS-9-77",
+  "bab": "gay",
+  "no": 77,
+  "stp": true,
+  "bagian": "9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions",
+  "url": "https://openstax.org/books/chemistry-2e/pages/9-exercises",
   "q": "Etanol, C₂H₅OH, diproduksi di industri dari etilena, C₂H₄, melalui rangkaian reaksi berikut: 3 C₂H₄ + 2 H₂SO₄ → C₂H₅HSO₄ + (C₂H₅)₂SO₄, lalu C₂H₅HSO₄ + (C₂H₅)₂SO₄ + 3 H₂O → 3 C₂H₅OH + 2 H₂SO₄. Berapa volume etilena pada STP yang diperlukan untuk menghasilkan 1,000 ton metrik (1000 kg) etanol jika hasil keseluruhan etanol adalah 90,1%?",
   "asli": "Ethanol, C₂H₅OH, is produced industrially from ethylene, C₂H₄, by the following sequence of reactions: 3C₂H₄ + 2H₂SO₄ ⟶ C₂H₅HSO₄ + (C₂H₅)₂SO₄; C₂H₅HSO₄ + (C₂H₅)₂SO₄ + 3H₂O ⟶ 3C₂H₅OH + 2H₂SO₄. What volume of ethylene at STP is required to produce 1.000 metric ton (1000 kg) of ethanol if the overall yield of ethanol is 90.1%?",
   "kunci_resmi": true,
   "jawab": "5,40 × 10⁵ L",
-  "bahas": ["Dari kedua reaksi: 3 mol C₂H₄ menghasilkan 3 mol C₂H₅OH, jadi perbandingannya 1 : 1.", "Mr C₂H₅OH = 46,07. Mol etanol = 1.000.000 g ÷ 46,07 g/mol = 21.707 mol.", "Hasil hanya 90,1%, jadi etilena yang diperlukan = 21.707 ÷ 0,901 = 24.092 mol.", "Volume pada STP = 24.092 mol × 22,414 L/mol ≈ 5,40 × 10⁵ L."]
+  "bahas": [
+   "Dari kedua reaksi: 3 mol C₂H₄ menghasilkan 3 mol C₂H₅OH, jadi perbandingannya 1 : 1.",
+   "Mr C₂H₅OH = 46,07. Mol etanol = 1.000.000 g ÷ 46,07 g/mol = 21.707 mol.",
+   "Hasil hanya 90,1%, jadi etilena yang diperlukan = 21.707 ÷ 0,901 = 24.092 mol.",
+   "Volume pada STP = 24.092 mol × 22,414 L/mol ≈ 5,40 × 10⁵ L."
+  ],
+  "src": "os"
  }
 ]

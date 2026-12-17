@@ -1,5 +1,5 @@
 // Dibuat oleh tools/build.py. Menyimpan semua halaman supaya bisa dibuka tanpa internet.
-const CACHE = 'buku-soal-70223c8c8b';
+const CACHE = 'buku-soal-45023a2579';
 const FILES = ["./", "index.html", "sumber.html", "bab-1.html", "bab-2.html", "bab-3.html", "bab-4.html", "assets/buku.css", "assets/buku.js", "manifest.webmanifest", "ikon/apple-touch-icon.png", "ikon/favicon.png", "ikon/ikon-192.png", "ikon/ikon-512.png", "ikon/ikon-maskable-512.png"];
 const FONT = 'buku-soal-font';
 

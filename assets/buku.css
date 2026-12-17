@@ -133,3 +133,4 @@ body.tanpa-jawab .jawab{display:none}
 .gbr-soal figcaption{font-size:14px;color:var(--mut);font-style:italic}
 .soal.buku table{margin:4px 0 12px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.kel{font:700 19px Literata,Georgia,serif;color:var(--teal);margin:28px 0 0;padding-top:10px;border-top:1px dashed #c7dfda}

@@ -198,22 +198,45 @@ def gambar_os21():
     s += bola(250, 50, 22, G) + bola(282, 50, 14, B) + '<text x="320" y="57" font-size="22" text-anchor="middle">+</text>' + bola(358, 50, 22, G) + bola(390, 50, 14, B)
     return f'<figure class="gbr-soal"><svg viewBox="0 0 420 100" role="img" aria-label="Satu bola hijau ditambah dua bola biru yang bergandeng menjadi dua pasang bola hijau-biru">{s}</svg><figcaption>Gambar digambar ulang dari soal aslinya.</figcaption></figure>'
 
+SUMBER_BUKU = {
+ 'os': dict(nama='Chemistry 2e (OpenStax)', lis='CC BY-NC-SA 4.0',
+   sitasi="Flowers, P., Theopold, K., Langley, R., &amp; Robinson, W. R. (2019). <i>Chemistry 2e</i>. Houston, Texas: OpenStax. Access for free at https://openstax.org/books/chemistry-2e/pages/1-introduction"),
+ 'ball': dict(nama='Introductory Chemistry (Saylor Academy)', lis='CC BY-NC-SA 3.0',
+   sitasi="Saylor Academy. (2012). <i>Introductory Chemistry</i> (v. 1.0). Diadaptasi oleh Saylor Academy; nama penulis asli tidak dicantumkan atas permintaan penulisnya"),
+ 'hill': dict(nama='Chemistry for Changing Times (LibreTexts)', lis='CC BY-NC-SA 4.0',
+   sitasi="LibreTexts. <i>Chemistry for Changing Times</i> (Hill and McCreary). Kontributor halaman: Binod Shrestha, Marisa Alviar-Agnew, Henry Agnew"),
+ 'ws': dict(nama='Lembar kerja LibreTexts (Mark Draganjac)', lis='CC BY-NC-SA 4.0',
+   sitasi="Draganjac, M. (Arkansas State University). <i>Gases: Law of Combining Volumes (Worksheet)</i>. LibreTexts"),
+}
+
+def lokasi(q):
+    if q.get('lokasi'): return E(q['lokasi'])
+    return f"Bab {q['bagian'].split('.')[0]} Exercises, subbab {E(q['bagian'])}, soal nomor {q['no']}"
+
+def kelompok(q):
+    if q['bab'] != 'gay': return None
+    if q.get('stp'): return 'Volume gas pada STP (pengayaan)'
+    if q['id'].startswith(('LT-WS', 'OS-9-7')): return 'Perbandingan volume gas (Gay-Lussac)'
+    if q['id'].startswith(('SA-6.4', 'OS-9-42')): return 'Hipotesis Avogadro'
+    return 'Konsep mol, Mr, dan jumlah partikel'
+
 def soal_buku_html(q, n):
+    sb = SUMBER_BUKU[q['src']]
     tabel = ''
     if q.get('tabel'):
         t = q['tabel']
         tabel = '<div class="scroll"><table class="stack"><thead><tr>' + ''.join(f'<th>{E(c)}</th>' for c in t[0]) + '</tr></thead><tbody>' + ''.join('<tr>' + ''.join(f'<td>{E(c)}</td>' for c in r) + '</tr>' for r in t[1:]) + '</tbody></table></div>'
     gbr = gambar_os21() if q.get('gambar') == 'os21' else ''
-    kunci = ('<span class="resmi">Jawaban: kunci resmi buku</span>' if q['kunci_resmi']
+    resmi = 'pembahasan resmi lembar kerja' if q['src'] == 'ws' else 'kunci resmi buku'
+    kunci = (f'<span class="resmi">Jawaban: {resmi}</span>' if q['kunci_resmi']
              else '<span class="susun">Jawaban: buku tidak memberi kunci untuk nomor ini, jawaban dihitung ChemiGo</span>')
     bah = ''.join(f'<li>{E(x)}</li>' for x in q['bahas'])
-    bab_os = q['bagian'].split(' ', 1)
     return f'''<article class="soal buku" id="{E(q['id'])}">
  <p class="nomor"><span class="n">{n}.</span> <span class="tag tag-buku">Soal buku teks</span> <span class="kode">{E(q['id'])}</span></p>
  <p class="tanya">{E(q['q'])}</p>
  {gbr}{tabel}
  <details class="asli"><summary>Teks asli (bahasa Inggris)</summary><p>{E(q['asli'])}</p></details>
- <p class="sumber sumber-buku"><b>Sumber soal.</b> {OS_SITASI}. Bab {bab_os[0].split('.')[0]} Exercises, subbab {E(q['bagian'])}, soal nomor {q['no']}. <a href="{q['url']}">Buka halaman soal</a>. Diterjemahkan ke bahasa Indonesia; lisensi CC BY-NC-SA 4.0.</p>
+ <p class="sumber sumber-buku"><b>Sumber soal.</b> {sb['sitasi']}. {lokasi(q)}. <a href="{q['url']}">Buka halaman soal</a>. Diterjemahkan ke bahasa Indonesia; lisensi {sb['lis']}.</p>
  <details class="jawab" open>
   <summary>Jawaban: <b>{E(q['jawab'])}</b></summary>
   <p class="ket-kunci">{kunci}</p>
@@ -244,9 +267,13 @@ for bi, b in enumerate(BAB):
     n = 0; secs = []
     if bk:
         items = []
+        kl = None
         for q in bk:
+            if kelompok(q) != kl:
+                kl = kelompok(q); items.append(f'<h3 class="kel">{E(kl)}</h3>')
             n += 1; items.append(soal_buku_html(q, n))
-        secs.append(f'<section class="jenis dari-buku" id="buku"><p class="babno">Bagian A</p><h2>Soal dari buku teks</h2><p class="ref">Soal-soal ini diambil dari buku <i>Chemistry 2e</i> (OpenStax), diterjemahkan ke bahasa Indonesia. Tiap soal menyebut nomor dan halaman aslinya, dan teks aslinya bisa dibuka.</p>{"".join(items)}</section>')
+        asal = sorted({SUMBER_BUKU[q['src']]['nama'] for q in bk})
+        secs.append(f'<section class="jenis dari-buku" id="buku"><p class="babno">Bagian A</p><h2>Soal dari buku teks</h2><p class="ref">Soal-soal ini diambil dari buku teks berlisensi terbuka ({E(", ".join(asal))}) dan diterjemahkan ke bahasa Indonesia. Tiap soal menyebut buku, subbab, dan nomor aslinya, dan teks aslinya bisa dibuka.</p>{"".join(items)}</section>')
         secs.append('<div class="bagian-b"><p class="babno">Bagian B</p><h2>Latihan tambahan</h2><p class="ref">Soal di bagian ini disusun oleh program ChemiGo. Materinya merujuk ke buku IPA SMA Kelas X (Kemendikbudristek, 2021); subbab dan halamannya tertulis di tiap soal. Semua hitungan dan kunci jawabannya diperiksa otomatis oleh program.</p></div>')
     for i, (k, l, h, g) in enumerate(groups):
         ref = (f'<p class="ref">Rujukan buku acuan: Bab 4, hal. {h}.</p>' if h else
@@ -316,7 +343,7 @@ body = f'''<main id="isi">
  <section class="cara"><h2>Dari mana soal-soal ini?</h2>
   <p>Soal <b>tidak diambil</b> dari buku pelajaran atau soal ujian. Semua soal disusun otomatis oleh program ChemiGo dari pola soal untuk tiap hukum, dan semua angkanya dihitung oleh program sehingga kunci jawabannya selalu cocok dengan soal.</p>
   <p>Ringkasan teori ditulis ulang dengan kata-kata sendiri dan merujuk ke halaman buku acuan: {BUKU}</p>
-  <p><b>Bagian A tiap bab: soal dari buku teks.</b> {len(SB)} soal diambil dari buku terbuka <i>Chemistry 2e</i> (OpenStax), diterjemahkan ke bahasa Indonesia, lengkap dengan nomor soal, tautan ke halaman aslinya, dan teks asli bahasa Inggrisnya.</p>
+  <p><b>Bagian A tiap bab: soal dari buku teks.</b> {len(SB)} soal diambil dari buku teks berlisensi terbuka (OpenStax <i>Chemistry 2e</i>, Saylor Academy <i>Introductory Chemistry</i>, dan LibreTexts), diterjemahkan ke bahasa Indonesia, lengkap dengan nomor soal, tautan ke halaman aslinya, dan teks asli bahasa Inggrisnya.</p>
   <p><b>Bagian B: latihan tambahan.</b> <b>Setiap soal punya baris “Sumber”</b> yang menyebut kode soal dan subbab serta halaman buku acuan tempat materinya dibahas. Soal pengayaan volume gas pada STP merujuk ke buku terbuka OpenStax <i>Chemistry 2e</i>, subbab 9.2, karena materi itu tidak ada di buku acuan.</p>
  </section>
 </div>
@@ -334,13 +361,19 @@ body = f'''<main id="isi">
   <p>Hak cipta buku ada pada Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Karena itu isi buku tidak disalin ke sini. Teorinya ditulis ulang dan hanya ditunjukkan halamannya.</p>
  </section>
  <section><h2>Sumber soal buku teks</h2>
-  <p class="pustaka">{OS_SITASI}.</p>
+  <p>Bagian A tiap bab berisi {len(SB)} soal yang disalin dan diterjemahkan dari sumber berikut. Semuanya berlisensi terbuka: boleh disalin dan diterjemahkan asal sumbernya disebut, tidak dijual, dan hasilnya dibagikan dengan lisensi yang sama. Karena itu Bagian A berlisensi CC BY-NC-SA 4.0.</p>
+  <div class="scroll"><table><thead><tr><th>Sumber</th><th>Soal yang dipakai</th><th>Lisensi</th></tr></thead><tbody>
+   <tr><td>{SUMBER_BUKU['os']['sitasi']}</td><td>Bab 2 (2.1) no. 1–4; Bab 3 (3.1) no. 3, 7, 9, 11, 13, 21, 23, 27, 31; Bab 3 (3.2) no. 33, 35, 39; Bab 9 (9.2) no. 42; Bab 9 (9.3) no. 55, 60, 71, 72, 74, 76, 77</td><td><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></td></tr>
+   <tr><td>{SUMBER_BUKU['ball']['sitasi']}. <a href="https://saylordotorg.github.io/text_introductory-chemistry/">saylordotorg.github.io</a></td><td>Bab 5 (5.2 The Mole) no. 1, 3, 5, 7, 9, 11, 13, 15, 17, 19; Bab 6 (6.4 Other Gas Laws) no. 2, 5, 6, 7, 8</td><td><a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></td></tr>
+   <tr><td>{SUMBER_BUKU['hill']['sitasi']}. <a href="https://chem.libretexts.org/Bookshelves/Introductory_Chemistry/Chemistry_for_Changing_Times_(Hill_and_McCreary)">chem.libretexts.org</a></td><td>Subbab 2.2, Exercise 1</td><td>CC BY-NC-SA 4.0</td></tr>
+   <tr><td>{SUMBER_BUKU['ws']['sitasi']}. <a href="https://chem.libretexts.org/Ancillary_Materials/Worksheets/Worksheets%3A_General_Chemistry/Worksheets%3A_General_Chemistry_(Traditional)/Gases%3A_Law_of_Combining_Volumes_(Worksheet)">chem.libretexts.org</a></td><td>Q4 dan Q7</td><td>CC BY-NC-SA 4.0</td></tr>
+  </tbody></table></div>
   <ul>
-   <li>Soal diambil dari bagian <i>Exercises</i> Bab 2 (subbab 2.1, soal nomor 1–4) dan Bab 9 (subbab 9.3, soal nomor 55, 60, 71, 72, 74, 76, 77).</li>
-   <li>Buku ini memakai lisensi <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">Creative Commons Attribution-NonCommercial-ShareAlike 4.0</a>: boleh disalin dan diterjemahkan asal sumbernya disebut, tidak dijual, dan hasilnya dibagikan dengan lisensi yang sama. Karena itu soal-soal ini diterjemahkan, sumbernya ditulis di tiap soal, dan bagian ini berlisensi CC BY-NC-SA 4.0.</li>
-   <li>Kunci jawaban resmi buku hanya ada untuk soal bernomor ganjil (1, 3, 55, 71, 77). Untuk nomor lainnya, jawaban dihitung ChemiGo dan ditandai di tiap soal. Semua pembahasan disusun ChemiGo.</li>
-   <li>Gambar pada soal nomor 1 digambar ulang dari gambar aslinya.</li>
-   <li>OpenStax tidak terlibat dalam pembuatan buku soal ini. Nama OpenStax tidak termasuk dalam lisensi CC.</li>
+   <li>Jawaban bertanda “kunci resmi” diambil dari kunci jawaban buku aslinya, lalu dihitung ulang oleh ChemiGo. Buku-buku ini hanya memberi kunci untuk soal bernomor ganjil. Untuk nomor lainnya jawaban dihitung ChemiGo dan ditandai di tiap soal. Semua pembahasan disusun ChemiGo.</li>
+   <li>Pada buku Saylor, “Gay-Lussac’s law” berarti hubungan tekanan dan suhu gas, bukan hukum perbandingan volume. Soal-soal itu tidak dipakai.</li>
+   <li>Lembar kerja LibreTexts juga punya soal lain; Q1 dan Q5 tidak dipakai karena teks soalnya tidak lengkap, dan Q6 tidak dipakai karena rumus dan persamaan reaksinya keliru.</li>
+   <li>Gambar pada soal OpenStax nomor 1 digambar ulang dari gambar aslinya.</li>
+   <li>Para penerbit tersebut tidak terlibat dalam pembuatan buku soal ini, dan nama mereka tidak termasuk dalam lisensi CC.</li>
   </ul>
  </section>
  <section><h2>Rujukan per bab</h2><div class="scroll"><table><thead><tr><th>Bab di buku soal</th><th>Bagian buku acuan</th></tr></thead><tbody>{rows}</tbody></table></div></section>
