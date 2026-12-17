@@ -79,6 +79,14 @@ HEAD = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ikon/favicon.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Buku Soal">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -197,6 +205,15 @@ body = f'''<main id="isi">
 </div></section>
 <div class="wrap">
  <section><h2>Daftar isi</h2><ol class="bab">{cards}<li><a href="sumber.html"><span class="mini kosong" aria-hidden="true"></span><span class="bn">Lampiran</span><b>Sumber dan catatan</b><span class="tk">Buku acuan, cara soal dibuat, catatan untuk guru</span></a></li></ol></section>
+ <section class="pasang" id="pasang"><h2>Pasang di HP</h2>
+  <p>Buku soal ini bisa dipasang di layar utama HP seperti aplikasi, dan tetap bisa dibuka walaupun tidak ada internet.</p>
+  <p><button type="button" id="pasang-btn" hidden>Pasang di HP</button> <span id="pasang-ok" hidden>Sudah terpasang. Buka dari ikon <b>Buku Soal</b> di layar utama.</span></p>
+  <ul>
+   <li><b>Android (Chrome):</b> tekan tombol di atas. Kalau tombolnya tidak muncul, tekan menu titik tiga di pojok kanan atas, lalu pilih <i>Tambahkan ke layar utama</i> atau <i>Instal aplikasi</i>.</li>
+   <li><b>iPhone / iPad (Safari):</b> tekan tombol Bagikan (kotak dengan panah ke atas), lalu pilih <i>Tambah ke Layar Utama</i>.</li>
+   <li><b>Laptop (Chrome / Edge):</b> tekan ikon pasang di ujung kanan kolom alamat.</li>
+  </ul>
+ </section>
  <section class="cara"><h2>Cara memakai</h2>
   <ul>
    <li><b>Belajar sendiri:</b> tekan <i>Sembunyikan jawaban</i>, kerjakan soalnya, lalu buka jawaban satu per satu dengan menekan tulisan “Jawaban”.</li>
@@ -246,3 +263,14 @@ body = f'''<main id="isi">
 '''
 page('sumber.html', 'Sumber dan catatan · ChemiGo Buku Soal', 'Buku acuan, cara soal dibuat, dan catatan untuk guru.', body)
 print('ok', total)
+
+# ---------- PWA: service worker ----------
+import hashlib, glob
+FILES = ['./', 'index.html', 'sumber.html'] + [b['file'] for b in BAB] + ['assets/buku.css', 'assets/buku.js', 'manifest.webmanifest'] + sorted(f for f in glob.glob('ikon/*.png') if 'sumber' not in f)
+h = hashlib.sha1()
+for f in FILES[1:]:
+    h.update(open(f, 'rb').read())
+VER = h.hexdigest()[:10]
+sw = open('tools/sw-template.js', encoding='utf-8').read().replace('__VER__', VER).replace('__FILES__', json.dumps(FILES))
+open('sw.js', 'w', encoding='utf-8').write(sw)
+print('sw', VER, len(FILES), 'file')

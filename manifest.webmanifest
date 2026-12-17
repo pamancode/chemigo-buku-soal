@@ -1,0 +1,17 @@
+{
+ "name": "Buku Soal ChemiGo",
+ "short_name": "Buku Soal",
+ "description": "600 soal hukum dasar kimia SMA kelas X dengan jawaban dan pembahasan lengkap.",
+ "lang": "id",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#ffffff",
+ "theme_color": "#0f766e",
+ "icons": [
+  {"src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

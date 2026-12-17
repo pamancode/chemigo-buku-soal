@@ -154,13 +154,13 @@ def lavoisier(p='lv'):
 def proust(p='pr'):
     W, H = 420, 300
     b = latar(p, W, H)
-    b += water(p, 120, 110, 1.25) + water(p, 300, 150, .95)
+    b += water(p, 120, 95, 1.25) + water(p, 300, 110, .95)
     b += f'<g font-family="Literata,Georgia,serif" text-anchor="middle">'
     b += f'<rect x="120" y="222" width="180" height="56" rx="28" fill="#fff" stroke="#0f766e" stroke-width="2.5"/>'
     b += f'<text x="210" y="245" font-size="14" fill="{INK}" font-style="italic">massa H : massa O</text>'
     b += f'<text x="210" y="268" font-size="22" font-weight="700" fill="#0f766e">1 : 8</text></g>'
-    b += f'<text x="80" y="205" font-family="Literata,Georgia,serif" font-size="15" fill="{INK}" font-style="italic">air sumur</text>'
-    b += f'<text x="300" y="225" font-family="Literata,Georgia,serif" font-size="15" fill="{INK}" font-style="italic" text-anchor="middle">air hujan</text>'
+    b += f'<text x="120" y="190" font-family="Literata,Georgia,serif" font-size="15" fill="{INK}" font-style="italic" text-anchor="middle">air sumur</text>'
+    b += f'<text x="300" y="190" font-family="Literata,Georgia,serif" font-size="15" fill="{INK}" font-style="italic" text-anchor="middle">air hujan</text>'
     return svg(p, W, H, b, 'Dua molekul air dari tempat berbeda dengan perbandingan massa hidrogen dan oksigen yang sama, 1 banding 8')
 
 

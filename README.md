@@ -26,6 +26,8 @@ Rincian lengkap ada di halaman *Sumber dan catatan* di website.
 
 ## Cara memakai
 
+- **Pasang di HP:** buka websitenya, lalu pilih *Tambahkan ke layar utama* (Android) atau *Bagikan → Tambah ke Layar Utama* (iPhone). Setelah dipasang, buku soal bisa dibuka tanpa internet.
+
 - **Belajar:** tekan *Sembunyikan jawaban*, kerjakan soal, lalu buka jawabannya satu per satu.
 - **Mencetak:** tekan *Cetak halaman ini*. Kalau jawaban disembunyikan, yang tercetak hanya lembar soal.
 - **Lapor soal yang salah:** buka [Issues](https://github.com/pamancode/chemigo-buku-soal/issues) dan sebutkan kode soalnya (misalnya M-LAV-003).
@@ -49,6 +51,9 @@ python3 tools/build.py
 | `data/soal.json` | 600 soal (diambil dari ChemiGo) |
 | `tools/build.py` | Pembuat halaman website |
 | `tools/ilustrasi.py` | Gambar sampul dan pembuka bab (digambar dengan kode) |
+| `tools/ikon.py` | Pembuat ikon aplikasi dari logo ChemiGo |
+| `manifest.webmanifest`, `sw.js` | Supaya bisa dipasang di HP dan dibuka tanpa internet |
+| `ikon/` | Ikon aplikasi |
 | `tools/ambil_soal.py` | Pengambil soal dari ChemiGo |
 | `assets/` | Tampilan dan tombol |
 

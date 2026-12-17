@@ -15,3 +15,25 @@ if (tgl) tgl.addEventListener('click', () => {
 const cetak = document.getElementById('cetak');
 if (cetak) cetak.addEventListener('click', () => window.print());
 }
+{
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+const btn = document.getElementById('pasang-btn');
+const ok = document.getElementById('pasang-ok');
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (ok && standalone) ok.hidden = false;
+let tunda = null;
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); tunda = e;
+  if (btn) btn.hidden = false;
+});
+if (btn) btn.addEventListener('click', async () => {
+  if (!tunda) return;
+  tunda.prompt();
+  const r = await tunda.userChoice.catch(() => null);
+  tunda = null; btn.hidden = true;
+  if (r && r.outcome === 'accepted' && ok) ok.hidden = false;
+});
+addEventListener('appinstalled', () => { if (btn) btn.hidden = true; if (ok) ok.hidden = false; });
+}
