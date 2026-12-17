@@ -20,7 +20,8 @@ Tiap bab dibuka dengan ringkasan teori dan rujukan halaman buku, lalu soal dikel
 - **Buku acuan:** Puspaningsih, A. R., Tjahjadarmawan, E., & Krisdianti, N. R. (2021). *Ilmu Pengetahuan Alam untuk SMA Kelas X*. Jakarta: Pusat Kurikulum dan Perbukuan, Kemendikbudristek. Cetakan pertama. ISBN 978-602-244-380-3. Bab 4 “Hukum Dasar Kimia di Sekitar Kita”, hal. 75–104.
 - **Soal tidak diambil dari buku atau Ujian Nasional.** Semua soal disusun otomatis oleh program ChemiGo, dan semua angkanya dihitung oleh program sehingga kunci jawabannya selalu cocok.
 - Teori di website ditulis ulang dengan kata-kata sendiri. Isi buku acuan tidak disalin karena hak ciptanya ada pada Kemendikbudristek.
-- Soal volume gas pada STP (22,4 L/mol) tidak dibahas di buku acuan, jadi ditandai sebagai **Pengayaan**.
+- **Setiap soal punya baris Sumber**: kode soal, keterangan bahwa soal disusun ChemiGo, dan subbab serta halaman buku acuan tempat materinya dibahas.
+- Soal volume gas pada STP (22,4 L/mol) tidak dibahas di buku acuan, jadi ditandai sebagai **Pengayaan** dan merujuk ke Flowers, P., dkk. (2019). *Chemistry 2e*. OpenStax, subbab 9.2 (lisensi CC BY-NC-SA 4.0).
 
 Rincian lengkap ada di halaman *Sumber dan catatan* di website.
 

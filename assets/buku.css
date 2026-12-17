@@ -101,3 +101,5 @@ body.tanpa-jawab .jawab{display:none}
 #pasang-btn{background:var(--teal);color:#fff}
 @media print{.pasang{display:none}}
 @media (display-mode: standalone){.bar{padding-top:env(safe-area-inset-top)}}
+.sumber{font:14.5px/1.5 'Source Sans 3',sans-serif;color:var(--mut);margin:0 0 10px;padding:6px 10px;border-left:3px solid #c7dfda;background:#fafcfb}
+.sumber b{color:var(--teal)}

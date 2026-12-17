@@ -13,6 +13,37 @@ BUKU = ("Puspaningsih, A. R., Tjahjadarmawan, E., &amp; Krisdianti, N. R. (2021)
         "Badan Penelitian dan Pengembangan dan Perbukuan, Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. "
         "Cetakan pertama. ISBN 978-602-244-380-3 (Jilid 1).")
 BUKU_PENDEK = "Buku IPA SMA Kelas X (Kemendikbudristek, 2021), Bab 4"
+OPENSTAX = ("Flowers, P., Theopold, K., Langley, R., &amp; Robinson, W. R. (2019). <i>Chemistry 2e</i>. Houston, Texas: OpenStax. "
+            "Subbab 9.2 “Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law”, bagian “Standard Conditions of Temperature and Pressure”. "
+            '<a href="https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law">openstax.org</a>. '
+            "Lisensi CC BY-NC-SA 4.0.")
+BAGIAN = {  # judul subbab persis seperti di buku acuan, dengan halaman
+ 'lav': ('Hukum Kekekalan Massa (Hukum Lavoisier)', '88–89'),
+ 'pro': ('Hukum Perbandingan Tetap (Hukum Proust)', '92–93'),
+ 'dal': ('Hukum Perbandingan Berganda (Hukum Dalton)', '93–95'),
+ 'gay': ('Hukum Perbandingan Volume (Hukum Gay Lussac)', '95–96'),
+}
+BAGIAN_KHUSUS = {
+ ('lav', 'pembakaran'): ('Aktivitas 4.2 Reaksi Pembakaran Logam” dan “Hukum Kekekalan Massa (Hukum Lavoisier)', '84–89'),
+ ('lav', 'massa bertambah'): ('Aktivitas 4.2 Reaksi Pembakaran Logam” dan “Hukum Kekekalan Massa (Hukum Lavoisier)', '84–85, 88–89'),
+ ('pro', 'persen massa'): ('Massa atom relatif dan Massa Molekul Relatif” dan “Hukum Perbandingan Tetap (Hukum Proust)', '90–93'),
+ ('gay', 'konsep'): ('Bilangan Avogadro dan Jumlah Mol” dan “Hukum Perbandingan Volume (Hukum Gay Lussac)', '82, 95–96'),
+ ('gay', 'hipotesis avogadro'): ('Bilangan Avogadro dan Jumlah Mol', '82–83'),
+ ('gay', 'jumlah atom'): ('Bilangan Avogadro dan Jumlah Mol', '82–83'),
+ ('gay', 'mr'): ('Massa atom relatif dan Massa Molekul Relatif', '90–91'),
+ ('gay', 'massa dari mol'): ('Hubungan massa satu mol zat terhadap massa molekul rata-rata relatif', '91–92'),
+ ('gay', 'mol dari massa'): ('Hubungan massa satu mol zat terhadap massa molekul rata-rata relatif', '91–92'),
+}
+
+def sumber_soal(t, key, q):
+    asal = f'Soal {E(q["id"])} disusun oleh program ChemiGo (bukan dari buku atau UN).'
+    if key == 'STP':
+        return (f'<p class="sumber"><b>Sumber.</b> {asal} Materi: Flowers dkk. (2019), <i>Chemistry 2e</i>, OpenStax, '
+                f'subbab 9.2, bagian “Standard Conditions of Temperature and Pressure”: STP = 273,15 K (0 °C) dan 1 atm, 1 mol gas ≈ 22,4 L. '
+                f'Konsep mol: buku IPA SMA Kelas X (Kemendikbudristek, 2021), Bab 4, hal. 82–83.</p>')
+    judul, hal = BAGIAN_KHUSUS.get((t, key), BAGIAN[t])
+    return (f'<p class="sumber"><b>Sumber.</b> {asal} Materi: Puspaningsih dkk. (2021), <i>Ilmu Pengetahuan Alam untuk SMA Kelas X</i>, '
+            f'Kemendikbudristek, Bab 4 “Hukum Dasar Kimia di Sekitar Kita”, subbab “{judul}”, hal. {hal}.</p>')
 
 BAB = [
  dict(t='lav', no=1, file='bab-1.html', judul='Hukum Kekekalan Massa', tokoh='Lavoisier', hal='88–89',
@@ -117,7 +148,7 @@ def page(fname, title, desc, body):
     open(fname, 'w', encoding='utf-8').write(
         HEAD.format(title=E(title), desc=E(desc), nav=nav(fname)) + body + FOOT.format(buku=BUKU_PENDEK))
 
-def soal_html(q, n):
+def soal_html(q, n, t, key):
     x = q['x'][1:]
     wi = x.index('Kenapa pilihan lain salah:') if 'Kenapa pilihan lain salah:' in x else len(x)
     steps, whys = x[:wi], x[wi + 1:]
@@ -129,6 +160,7 @@ def soal_html(q, n):
  <p class="nomor"><span class="n">{n}.</span> <span class="tag">Tingkat {q['lvl']}</span> <span class="kode">{E(q['id'])}</span></p>
  <p class="tanya">{E(q['q'])}</p>
  <ol class="opsi">{opts}</ol>
+ {sumber_soal(t, key, q)}
  <details class="jawab" open>
   <summary>Jawaban: <b>{abcd[q['a']]}. {E(q['o'][q['a']])}</b></summary>
   <p class="ringkas">{E(q['e'])}</p>
@@ -159,10 +191,10 @@ for bi, b in enumerate(BAB):
     n = 0; secs = []
     for i, (k, l, h, g) in enumerate(groups):
         ref = (f'<p class="ref">Rujukan buku acuan: Bab 4, hal. {h}.</p>' if h else
-               '<p class="ref pengayaan">Pengayaan. Volume molar gas pada STP (22,4 L/mol) tidak dibahas di buku acuan. Pakai bagian ini kalau sekolah memakai buku lain yang membahasnya, atau sebagai tantangan tambahan.</p>')
+               '<p class="ref pengayaan">Pengayaan. Volume molar gas pada STP (22,4 L/mol) tidak dibahas di buku IPA SMA Kelas X. Rujukan materi bagian ini: OpenStax <i>Chemistry 2e</i>, subbab 9.2. Pakai sebagai tantangan tambahan, atau kalau sekolah memakai buku lain yang membahasnya.</p>')
         items = []
         for q in g:
-            n += 1; items.append(soal_html(q, n))
+            n += 1; items.append(soal_html(q, n, b['t'], k))
         secs.append(f'{IL.hiasan() if i else ""}<section class="jenis" id="j-{i}"><h2>{E(l)}</h2>{ref}{"".join(items)}</section>')
     prev = f'<a href="{BAB[bi-1]["file"]}">← Bab {BAB[bi-1]["no"]}</a>' if bi else '<a href="index.html">← Daftar isi</a>'
     nxt = f'<a href="{BAB[bi+1]["file"]}">Bab {BAB[bi+1]["no"]} →</a>' if bi < len(BAB) - 1 else '<a href="sumber.html">Sumber →</a>'
@@ -225,6 +257,7 @@ body = f'''<main id="isi">
  <section class="cara"><h2>Dari mana soal-soal ini?</h2>
   <p>Soal <b>tidak diambil</b> dari buku pelajaran atau soal ujian. Semua soal disusun otomatis oleh program ChemiGo dari pola soal untuk tiap hukum, dan semua angkanya dihitung oleh program sehingga kunci jawabannya selalu cocok dengan soal.</p>
   <p>Ringkasan teori ditulis ulang dengan kata-kata sendiri dan merujuk ke halaman buku acuan: {BUKU}</p>
+  <p><b>Setiap soal punya baris “Sumber”</b> yang menyebut kode soal dan subbab serta halaman buku acuan tempat materinya dibahas. Soal pengayaan volume gas pada STP merujuk ke buku terbuka OpenStax <i>Chemistry 2e</i>, subbab 9.2, karena materi itu tidak ada di buku acuan.</p>
  </section>
 </div>
 </main>
@@ -236,7 +269,7 @@ rows = ''.join(f'<tr><td>Bab {b["no"]} {E(b["judul"])}</td><td>{E(cap(b["rujuk"]
 body = f'''<main id="isi">
 <section class="judul"><div class="wrap"><p class="babno">Lampiran</p><h1>Sumber dan catatan</h1></div></section>
 <div class="wrap">
- <section><h2>Buku acuan</h2><p class="pustaka">{BUKU}</p>
+ <section><h2>Buku acuan</h2><p class="pustaka">{BUKU}</p><p class="pustaka">Khusus soal pengayaan volume gas pada STP: {OPENSTAX}</p>
   <p>Buku ini adalah buku teks utama Kurikulum Merdeka untuk SMA kelas X. Materi hukum dasar kimia ada di <b>Bab 4 “Hukum Dasar Kimia di Sekitar Kita”, halaman 75–104</b>. Nomor halaman yang disebut di buku soal ini adalah nomor yang tercetak di halaman buku cetakan pertama 2021. Edisi revisi bisa saja punya nomor halaman yang berbeda.</p>
   <p>Hak cipta buku ada pada Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. Karena itu isi buku tidak disalin ke sini. Teorinya ditulis ulang dan hanya ditunjukkan halamannya.</p>
  </section>
